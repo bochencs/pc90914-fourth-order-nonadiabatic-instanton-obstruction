@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Negative Resolution and Modified-Cutoff Analysis of Fourth-Order Nonadiabatic Instanton Rate Theory in the Marcus Inverted Regime (PC-90914)"
+authors:
+  - family-names: Chen
+    given-names: Bo
+    affiliation: "University of Hong Kong"
+date-released: "2026-12-27"
+license: CC-BY-4.0

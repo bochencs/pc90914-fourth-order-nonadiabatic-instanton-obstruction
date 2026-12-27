@@ -1,0 +1,1139 @@
+\pdfinfoomitdate=1
+\pdfsuppressptexinfo=-1
+\pdftrailerid{}
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks,pdfauthor={},pdftitle={},pdfsubject={},pdfkeywords={},pdfcreator={},pdfproducer={}]{hyperref}
+\title{Negative Resolution and Modified-Cutoff Analysis of Fourth-Order Nonadiabatic Instanton Rate Theory in the Marcus Inverted Regime (PC-90914)}
+\author{Bo Chen\\University of Hong Kong}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We resolve OpenPhysics Commons problem PC-90914 in the negative for the stated class and independent two-cutoff prescription: already on a smooth Gaussian spin-boson model (optionally extended by a decoupled anharmonic oscillator) whose physical relaxation rate is analytic in squared coupling near zero, both proposed fourth-order instanton components and their sum can be made unbounded along the same sequence of unrestricted cutoffs $R, Y \to \infty$. A second continuous Ohmic model diverges in the first component even along equal cutoffs $R = Y \to \infty$. In supplementary sections (outside the scope of the independent audit of the negative proof), we analyze a modified finite-window subtraction and establish separate fourth-order leading equivalents on small-cutoff analytic, Gaussian, and trigonometric non-Condon subclasses.
+\end{abstract}
+\section{Scope and Reading Order}
+\section*{PC-90914. Scope and reading order}
+
+\subsection*{Original statement}
+
+The original two-cutoff prescription fails on an expressly included smooth Gaussian spin-boson example. Both cutoff parameters must go to infinity. Their relative growth is unrestricted. At each sufficiently small \(h=\hbar>0\), the two separate proposed components and their sum can all be made unbounded along the same sequence. The population dynamics in the Gaussian example nevertheless have a physical relaxation rate analytic in the squared coupling near zero. Thus the requested universal pair of relative-error estimates is impossible.
+
+The key calculation is PROOF.md, Sections 1--3. Fixing the transverse window \(R\) and sending the other length \(Y\) to infinity leaves a slope \(H(R)-k_2^2\). The real analytic \(H\) vanishes at zero but tends to the strictly positive \(k_2^2\). It cannot equal its limit on a whole final interval. Choosing arbitrarily large \(R\) with nonzero slope and then sufficiently large \(Y\) proves the failure of the joint limit.
+
+\begin{itemize}
+\item MODEL.md, Section 2, realizes the normal-mode example as a finite reaction coordinate with bilinear coupling to a continuous Ohmic bath.
+\item RATE.md uses the Gaussian cutoff explicitly and proves the stronger physical rate assertion. PROOF.md, Section 5, gives the leading kinetic limit for compact support as well.
+\item BOTH.md, Section 1, proves the simultaneous failure for the two components and their sum, including combination before taking limits.
+\item SADDLE.md verifies the stationary matching equations with signed and collapsed segments in the continuum. The reduced phase derivatives are in PROOF.md, Section 2.
+\item PROOF.md, Section 4, and MODEL.md, Section 1, give a second example with merely continuous Ohmic density. The first component fails even with equal cutoffs. The leading kinetic limit holds. Analyticity of the full physical rate is asserted only for the separate Gaussian example. BOTH.md, Section 2, explains the cancellation in the combined second component on the diagonal.
+\end{itemize}
+
+The initial independent review REVIEW.md covers PROOF, MODEL, BOTH and RATE. B.md gives a separate derivation for the second component.
+
+\subsection*{Modified prescription and additional results}
+
+These results concern a change to the long-time definition. They are not needed to rule out the original universal claim.
+
+1. WINDOWS.md gives a finite-window subtraction for which the joint limit exists on the stated smooth examples. It quantifies the two path-dependent errors of the original subtraction. All subexponential window imbalances, including equal windows, give the same answer for these smooth spectra.
+2. DIAGONAL.md gives two separate leading equivalents with relative errors tending to zero, for one class of analytic Ohmic densities at sufficiently low fixed cutoff. The first is a three-dimensional Gaussian saddle. The second has a nonzero logarithmic factor from a mixed corner.
+3. GAUSSIAN.md proves the same equivalents for the ordinary Gaussian \(J(\omega)=\eta\omega e^{-(\omega/\sigma)^2}\) with sufficiently small fixed cutoff \(\sigma>0\). The proof adds a local complex deformation along the shorter time when the other is long.
+4. NONCONDON.md extends the obstruction and the modified-cutoff formulas to bounded nonconstant trigonometric coupling in the transfer coordinate, nonzero at the seam and initial minimum. The leading four-hop factor is \(\Delta(X^\ddagger)^4\). The finite-order correlation calculation also covers exponential insertions, without asserting stability of the fully coupled exponential Hamiltonian.
+
+The positive results leave genuinely coupled anharmonic dynamics and arbitrary spectra under modified definitions open. They have not been included in the initial independent review above.
+
+\subsection*{Source and checks}
+
+Checked against the official PC-90914 problem statement and proposal \#7889 (including its second revision specifying the two separate relative errors, subtractions, and Gaussian cutoff benchmark). The second revision explicitly asks for separate relative errors, specifies the two subtractions, and names the Gaussian cutoff as a benchmark. The primary formula reference is G. Trenins and J. O. Richardson, \emph{Nonadiabatic instanton rate theory beyond the golden-rule limit}, arXiv:2202.08874v2, Eqs. (36), (41), (E.2)--(E.4).
+
+From this directory run the following local checks.
+
+\begin{verbatim}
+python3 -IB scripts/check.py
+python3 -IB scripts/check_noncondon.py
+\end{verbatim}
+
+The first compares stationary loop actions in two coordinate descriptions. The second compares the hopping means and covariances from endpoint Gaussian elimination with the duration derivatives in NONCONDON, in 120 tests. It also checks 32 frequencywise identities for the real part of the second phase. The finite tests check conventions. All continuum and cutoff arguments are analytic.
+
+
+\section{Obstruction Under Independent and Equal Time Cutoffs}
+\section*{PC-90914. The subtracted time integrals need not have the required limits}
+
+The requested approximation with separate relative errors does not exist on the stated domain. There are two distinct obstructions, both in the harmonic spin-boson case included under (i).
+
+\begin{itemize}
+\item For a smooth compactly cut off Ohmic density, the displayed \textbf{joint limit} defining the first regularized component fails. The subtraction uses the infinite-window slope even when the other window is finite.
+\item Replacing the joint limit by \textbf{equal time cutoffs} still fails for some of the allowed continuous Ohmic densities. After the constant slopes cancel, the residual contains a Fourier integral that need not converge.
+\end{itemize}
+
+All couplings below are constant, real and nonzero. Both examples have a finite positive golden-rule rate, a weak-coupling kinetic limit, fixed negative product time, and isolated nondegenerate reduced instanton saddles. The first obstruction already suffices for the literal question. The second identifies a further regularity issue for a possible change to the definition. Neither result rules out a theory with different subtractions and stronger hypotheses.
+
+\subsection*{1. Model and exact phases}
+
+Use the displaced harmonic bath with equal frequencies on the two diabats and product energy shift \(-\epsilon\). We use the spin-boson conventions of Trenins and Richardson, \emph{Nonadiabatic instanton rate theory beyond the golden-rule limit}, arXiv:2202.08874v2, Eqs. (36), (41), (E.1a), (E.2)--(E.4). Write \(b=\beta\hbar>0\), \(h=\hbar\), \(D=\Delta/h\) and fix \(b,\Delta\). Use
+\begin{equation*}
+J(\omega)=\omega g(\omega),\quad g(0)>0,\quad
+ K(\omega)=\frac{4J(\omega)}{\pi\omega^2\sinh(b\omega/2)},\qquad
+ Q(u)=\int_0^\infty K(\omega)
+       [\cosh(b\omega/2)-\cosh((b/2-u)\omega)]\,d\omega .                \tag{1}
+\end{equation*}
+In the first example choose \(g\ge0\) even, smooth, equal to one near zero and supported in \([-2,2]\). In the second example it will be continuous with the same support. Only positive frequencies are used. Then \(Q\) is entire by cancellation at zero, \(Q(b-u)=Q(u)\), and \(Q''(u)<0\) on the real axis. Choose
+\[
+             \epsilon>Q'(0)=\frac4\pi\int_0^\infty J(\omega)/\omega\,d\omega
+                    =\Lambda .
+\]
+Thus the free energy shift \(-\epsilon\) is in the strictly inverted regime. In ordinary mass-weighted coordinates these are smooth shifted quadratics with equal curvatures. For example the system coordinate can be taken along the displacement, with the others forming a linearly coupled harmonic bath. We use the explicitly included Condon spin-boson benchmark and its normalized continuum correlations.
+
+Set
+\[
+ f(u)=D^2 e^{(\epsilon u-Q(u))/h},\qquad z=\tau+it,\quad w=z/2,\quad v=(b-z)/2 .
+\]
+We may fix \(0<\tau<b\). Let \(y=t_0,\ r=t_1\) and \(C(y,r,t)=c_{4A}(iy,ir,z)/Z_{\mathrm A,0}\). The exact expression is \(C=D^4\exp[-S_A(iy,ir,z)/h]\), with
+\begin{equation*}
+\begin{aligned}
+ S_A(u_0,u_1,z)
+ &=Q(v+u_0)+Q(v-u_0)+Q(w+u_1)+Q(w-u_1)\\
+ &\quad-Q(b/2-u_0-u_1)-Q(b/2-u_0+u_1)-\epsilon z .
+ \end{aligned}                                                       \tag{2}
+\end{equation*}
+Pair the coshes in (1). This gives the exact factorization
+\begin{equation*}
+\begin{split}
+ C(y,r,t)&=F(t,r)\exp R(y;t,r),\qquad F(t,r)=f(w+ir)f(w-ir),\\
+ R(y;t,r)&=\int_0^\infty k(\omega;t,r)\cos(y\omega)\,d\omega,\qquad
+ k(\omega;t,r)=\frac2h K(\omega)[\cosh(w\omega)-\cos(r\omega)] .
+ \end{split}                                                        \tag{3}
+\end{equation*}
+For fixed \(t,r\) the kernel belongs to \(L^1\cap L^2\). Therefore \(C(y,r,t)\to F(t,r)\) as \(|y|\to\infty\). There is a second exact factorization upon swapping \(y,r\), using \(v\) instead of \(w\), and replacing \(F\) by
+\[
+ F'(t,y)=e^{\epsilon b/h} f_-(v+iy)f_-(v-iy),\qquad
+ f_-(u)=D^2 e^{(-\epsilon u-Q(u))/h}=e^{-\epsilon b/h} f(b-u).
+\]
+Indeed (2) is invariant under the swap and \(z\mapsto b-z\) except for its bias term. The forward rate is \(k_2=\int_{\mathbb R}f(c+it)\,dt\), independent of bounded real shifts \(c\), and the backward rate is \(k_{\rm b}=e^{-\epsilon b/h}k_2\).
+
+\subsection*{2. Absolute estimates and the saddles}
+
+Here and below decay constants can depend on the fixed \(h>0\). Real shifts in bounded intervals change \(\operatorname{Re}Q(ix)\) by a bounded amount, uniformly in real \(x\), by the cosh difference in (1). For purely imaginary argument,
+\[
+ \operatorname{Re}Q(ix)=\int_0^\infty K(\omega)\cosh(b\omega/2)(1-\cos(x\omega))\,d\omega.
+\]
+The multiplier dominates \(c/\omega^2\) on a fixed neighborhood of zero. Thus \(|f(c'+ix)|\le C_1 e^{-c_1|x|}\) on each bounded strip, by the integral of \((1-\cos(x\omega))/\omega^2\). This proves the shift claim by rectangular contours.
+
+There is also a uniform estimate
+\begin{equation*}
+|C(y,r,t)|\le C_2\exp[-c_2\max(|t|/2,\min(|r|,|y|))].                \tag{4}
+\end{equation*}
+To see this, put \(x=t/2\). Removing all real shifts in the real part of (2) costs only a bounded amount. The remaining integrand is \(K\cosh(b\omega/2)\) times
+\[
+ G=2[1-\cos(x\omega)\cos(r\omega)-\cos(x\omega)\cos(y\omega)
+                       +\cos(r\omega)\cos(y\omega)] .
+\]
+This is nonnegative since \(1+ab\ge |a+b|\) for \(a,b\in[-1,1]\). Restrict to small frequencies, bound the multiplier below by \(c/\omega^2\), then extend that lower-bound integral to infinity at bounded cost. By product-to-sum,
+\[
+ \int_0^\infty G\,\omega^{-2}d\omega
+ =\pi[\max(|x|,|r|)+\max(|x|,|y|)-\max(|r|,|y|)]
+ \ge\pi\max(|x|,\min(|r|,|y|)).
+\]
+This proves (4), including at unequal cutoffs.
+
+The golden-rule saddle \(\tau_p\) solves \(Q'(\tau_p)=\epsilon\). It is unique, strictly negative and independent of \(h\), with \(Q''(\tau_p)<0\). In particular the bias can be fixed at \(Q'(-b/4)\). On the shifted line the real part of \(Q(\tau_p+it)-Q(\tau_p)\) is the integral of \(K\cosh((b/2-\tau_p)\omega)(1-\cos(t\omega))\). It vanishes only at zero, grows at least linearly at infinity and is positive quadratic to leading order at zero. Taylor expansion and Gaussian rescaling, with exponential decay away from the saddle, give
+\begin{equation*}
+\begin{split}
+ k_2 &\sim D^2 e^{(\epsilon\tau_p-Q(\tau_p))/h}
+                          \sqrt{2\pi h/(-Q''(\tau_p))},\\
+ M &:=\int_{\mathbb R}(c+it) f(c+it)\,dt,\qquad M/k_2\longrightarrow\tau_p .
+ \end{split}                                                        \tag{5}
+\end{equation*}
+Both integrals are real by complex conjugation, and \(M\) is also independent of \(c\). Thus \(k_2>0,\ M\ne0\) at every sufficiently small \(h\).
+
+For completeness, the stationary four-bounce point in (2) has \(u_0=u_1=0\) and \(z=\tau_A<0\), where \(Q'(\tau_A/2)-Q'((b-\tau_A)/2)=\epsilon\). The left side decreases strictly from infinity to \(\Lambda\) as \(z\) increases to zero. The Hessian is diagonal there. Its entries are \(2[Q''(v)-Q''(b/2)]\), \(2[Q''(w)-Q''(b/2)]\) and \([Q''(w)+Q''(v)]/2\), all negative. For the second phase, Eq. (E.4b) gives
+\[
+ S_B=Q(b-z-u_0)+Q(u_1)+Q(u_0)+Q(z-u_1)
+            -Q(z+u_0-u_1)-Q(u_0+u_1)-\epsilon z .
+\]
+At the two-bounce corner \(u_0=u_1=0,\ z=\tau_p\), the \(z\) entry is \(Q''(\tau_p)\). Both mixed derivatives with \(z\) vanish. The other two diagonal entries vanish and the off-diagonal entry is \(Q''(\tau_p)-Q''(0)<0\). Thus the reduced saddle is nondegenerate. These checks concern the exact phases after the harmonic coordinates have been integrated out. For each oscillator the homogeneous matching problem around a full loop has multipliers \(e^{\pm b\omega}\ne1\), independent of the splitting into signed time segments. Hence no extra oscillator zero mode is hidden in the elimination. At a zero-length segment the adjacent endpoints coincide by the identity propagator.
+
+\subsection*{3. Failure of the stated joint limit}
+
+Let \(A(T_0,T_1)\) be the bracket in the definition of \(\widetilde k_{4A}^{\rm reg}/Z_{\mathrm A,0}\), including both subtractions. With \(T_1>0\) fixed, (3), (4), dominated convergence and Cesàro averaging give
+\begin{equation*}
+\lim_{T_0\to\infty}\frac{A(T_0,T_1)}{T_0}
+                   =H(T_1)-k_2^2,\qquad
+ H(R)=\int_{-R}^R dr\int_{\mathbb R}dt\,F(t,r).                       \tag{6}
+\end{equation*}
+The factor \(1/2\) in Eq. (36a) cancels the two ends of the \(y\) interval. As \(R\to\infty\), the variables \(x_\pm=t/2\pm r\) have absolute Jacobian one, so \(H(R)\to k_2^2\).
+
+The function \(H\) is real analytic on the entire real axis. Indeed \(F(t,r)\) is entire in \(r\) and decays exponentially as \(|t|\to\infty\), uniformly for \(r\) in each compact complex set by the strip estimate. But \(H(0)=0\) and \(k_2>0\). Consequently \(H(R)\ne k_2^2\) for arbitrarily large \(R\). For each integer \(j\) take such an \(R_j>j\) and then \(S_j>j\) large enough that \(|A(S_j,R_j)|>j\), possible by (6). This contradicts a finite joint limit as \(T_0,T_1\to\infty\).
+
+In particular the issue persists for the smooth density of Section 1. The infinite-window factorization is true. Its use as a uniform subtraction over independently growing rectangles is the failing step. Since the exact first component is undefined, no approximation can satisfy the two requested relative-error limits on the specified class.
+
+\subsection*{4. Even equal cutoffs need additional assumptions}
+
+This section addresses the alternative interpretation \(T_0=T_1=T\). Use a continuous \(g\) as in Section 1. All preceding steps through (6) still apply. Set
+\[
+        m(\omega)=\omega^2 K(\omega)=\frac{4\omega g(\omega)}{\pi\sinh(b\omega/2)}.
+\]
+We show that for a finite constant \(C_h\),
+\begin{equation*}
+A(T,T)=C_h+\frac{M^2+e^{-\epsilon b/h}(b k_2-M)^2}{h}
+                 \int_0^\infty m(\omega)\frac{\sin(T\omega)}{\omega}\,d\omega
+                 +o(1) .                                            \tag{7}
+\end{equation*}
+All asymptotics in this section take \(T\to\infty\) at fixed \(h\).
+
+Split the square into \(|r|\le|y|\) and its complement, ignoring their common boundary. On the first triangle pair use (3). Its constant term, with \(C\) replaced by \(F\), gives
+\[
+ \int_{|r|\le T}(T-|r|)F(t,r)\,dt\,dr
+        =Tk_2^2-\int |r|F(t,r)\,dt\,dr+o(1).
+\]
+The error estimate follows from exponential tails. The nonlinear remainder \(F(e^R-1-R)\) is absolutely integrable on the infinite triangle pair. Indeed
+\[
+ |F(e^R-1-R)|\le \tfrac12|R|^2\max(|F|,|C|).
+\]
+On this region the maximum decays exponentially in \(|t|+|r|\) by (4). Plancherel for the cosine transform bounds the integral of \(|R|^2\) in \(y\) by \(O_h((1+|t|+|r|)^4)\). This follows from (3), compact support and the second-order Taylor bound
+\[
+             |\cosh(w\omega)-\cos(r\omega)|\le C_b \omega^2(|w|^2+r^2)
+\]
+on the support. Here the real part of \(w\) is fixed.
+
+The linear term after integrating \(y\) is
+\[
+ \int_{|r|\le T} F(t,r)\int_0^\infty k(\omega;t,r)
+             \frac{\sin(T\omega)-\sin(|r|\omega)}{\omega}\,d\omega\,dt\,dr .
+\]
+The second sine gives a finite limit since \(|\sin(|r|\omega)|/\omega\le|r|\). For the first sine extend \(r\) to the whole line at cost \(o(1)\), using the bound \(T\) and exponential decay. Now
+\[
+ k(\omega;t,r)=\frac{m(\omega)}h(w^2+r^2)
+           +O_h\big(\omega^2 m(\omega)(1+|t|+|r|)^4\big).
+\]
+After integration against \(F\), the remainder divided by \(\omega\) is integrable. Its sine transform tends to zero. The leading coefficient is
+\[
+         \int F(t,r)(w^2+r^2)\,dt\,dr=M^2
+\]
+because \(w^2+r^2=(w+ir)(w-ir)\) and the change of variables in Section 3 separates the integrals. On the other triangle pair use \(F'\). Its constant slope is \(k_2 k_{\rm b}\) and the corresponding first moment for \(f_-\) is
+\[
+                  M_-= e^{-\epsilon b/h}(b k_2-M).
+\]
+Consequently the coefficient from that pair is \(e^{\epsilon b/h}M_-^2\). This proves (7), with strictly positive coefficient of the integral.
+
+Here is an existence construction of a single density for which this integral is unbounded. On the real Banach space of continuous functions on \([0,1]\) vanishing at both endpoints, with the supremum norm, take the functionals
+\[
+             L_j(a)=\int_0^1 a(\omega)\frac{\sin(j\omega)}{\omega}\,d\omega,
+             \qquad j=1,2,\ldots .
+\]
+Their norms are \(\int_0^j|\sin u|/u\,du\), unbounded by summing over successive half periods. The equality of the norms follows by continuous approximation of the sign with cutoffs at the endpoints. The uniform boundedness principle gives a single real \(a\) with \(\sup_j|L_j(a)|=\infty\). Extend \(a\) evenly by zero outside \([-1,1]\).
+
+Fix \(b>0\) and a smooth even cutoff \(g_0\) equal to one on \([-1,1]\), nonnegative and supported in \([-2,2]\). Take
+\[
+      g(\omega)=g_0(\omega)+c\,a(\omega)\frac{\pi\sinh(b\omega/2)}{4\omega}
+\]
+with \(c>0\) sufficiently small that \(g\ge1/2\) on \([-1,1]\). At zero use the continuous extension. This gives exactly \(J(\omega)\sim\omega\). All parameters, including \(g\), are independent of \(h\). The smooth part of \(m\) has bounded sine integrals after division by \(\omega\), by subtracting its value at zero on \([0,1]\) and using the bounded sine integral. The other part equals \(c a\), hence (7) is unbounded along integer cutoffs. This proof needs no imbalance between the two time windows.
+
+For the smooth first example the integral in (7) converges, so imposing equal cutoffs would remove that example's specific obstruction. For the second, a new spectral assumption or a new prescription for time integration would be needed.
+
+\subsection*{5. Existence of the weak-coupling rate}
+
+We detail the kinetic limit to separate the time-window obstruction from the existence of weak-coupling kinetics. Keep \(h,\beta\) fixed and multiply the electronic coupling by \(\lambda\). From reactant equilibrium the population limit on times \(s/\lambda^2\), \(\lambda\to0\), is the two-state continuous-time Markov evolution with rates \(k_2\) and \(k_{\rm b}\) above. This assertion concerns the leading weak-coupling rate. A separate convergent fourth-order expansion is not presumed.
+
+First use finite oscillators with a positive low-frequency cutoff. Translate each diabat to the common oscillator origin. The interaction-picture hopping operators are \(D\) times phase factors and unitary displacements with opposite signs for opposite hops. The initial bath is in the common thermal state. Expand the population by time-ordered forward and backward hops. At fixed physical time the series is absolutely bounded by \(\exp(2|\lambda D|t)\), independently of the bath. We can take the normalized continuum limit termwise as below.
+
+Merge the two branches into increasing physical times \(t_1<\cdots<t_{2l}\). A diagonal final population requires an even total number of hops. Between \(t_{2a-1}\) and \(t_{2a}\) the two electronic labels differ, and between such intervals they agree. Write \(\xi\) for the forward product-state occupation minus its backward counterpart, extended by zero outside this history. Thus the jumps \(\sigma_j=\pm1\) are opposite within each pair. Put \(u_a=t_{2a}-t_{2a-1}\).
+
+For clarity, the displacement per frequency has squared amplitude measure
+\[
+                  d\mu(\omega)=\frac{4J(\omega)}{\pi h\omega^2}\,d\omega .
+\]
+The displacement at hop \(j\) is this amplitude times \(\sigma_j e^{i\omega t_j}\), up to a common sign. The backward branch contributes the adjoint and therefore the reversed jump sign. For a single mode the Weyl relations give a phase equal to the sum of the pairwise imaginary products in contour order. The thermal expectation of a net displacement \(\alpha\) is \(\exp[-|\alpha|^2\coth(b\omega/2)/2]\), by the Gaussian oscillator covariance. Hence the absolute bath factor is
+\begin{equation*}
+\exp\!\left[-\frac12\int\coth(b\omega/2)
+                  \left|\sum_j\sigma_j e^{i\omega t_j}\right|^2d\mu(\omega)\right]
+ =\exp\!\left[-\frac12\int\omega^2\coth(b\omega/2)
+                       |\widehat\xi(\omega)|^2d\mu(\omega)\right].       \tag{8}
+\end{equation*}
+The imaginary products integrate signed terms \(\sin(\omega(t_j-t_k))\,d\mu\). Both real and imaginary integrals converge at zero by neutrality and the sine factor. This justifies the normalized continuum correlation limit without requiring a unitary translation in the limiting infrared representation.
+
+There are \(c,C>0\) such that (8) is bounded by
+\begin{equation*}
+\exp[-c\sum_{a=1}^l u_a+C l] .                   \tag{9}
+\end{equation*}
+Indeed \(\omega^2\coth(b\omega/2)d\mu/d\omega\) is bounded below on \([0,\omega_*]\) for some \(\omega_*>0\). The total Fourier mass of \(\xi\) is \(2\pi\sum u_a\). The mass outside \([-\omega_*,\omega_*]\) is \(O(l)\). To see this, \(\int|\xi(t+x)-\xi(t)|^2dt\le 4l|x|\), using \(|\xi|\le1\) and total variation \(2l\). Apply Plancherel and average in \(0<x<2/\omega_*\). The averaged multiplier \(2(1-\sin(2\omega/\omega_*)/(2\omega/\omega_*))\) is at least one for \(|\omega|\ge\omega_*\). Since \(\xi\) is real this proves (9).
+
+For fixed pair lengths \(u_a\), separate all successive pairs by times tending to infinity. The bath factor tends to the product of its factors on individual pairs. In (8) the cross terms contain one difference \(1-e^{i\omega u_a}\) from each pair. These make the amplitude integrable at zero, and the oscillatory integrals vanish by the Riemann--Lebesgue lemma. For the Weyl phase, the order of any earlier hop relative to both hops of a later pair depends only on which contour branch contains the earlier hop. Indeed the backward factors occur in one reverse-ordered block and the forward factors in the other. Thus summing over that later pair supplies at least one difference. This suffices since \(d\mu/d\omega=O(1/\omega)\). The free bias phases factor already because \(\xi=0\) on the intervening intervals.
+
+In the \(2l\)-hop integral use the \(l\) pair lengths \(u_a\) and the \(l\) preceding waiting times scaled by \(\lambda^2\). This cancels \(\lambda^{2l}\). The scaled waiting times range over a simplex of volume at most \(s^l/l!\) and the \(u_a\) range over the positive orthant. For almost every point of the limiting simplex all intervening gaps diverge. Equation (9) bounds the total absolute contribution by
+\[
+                     \frac{(4D^2 e^C s/c)^l}{l!},
+\]
+including the at most \(2^{2l}\) choices of branches. Dominated convergence therefore applies within each term and to the series.
+
+It remains to identify a single pair. Starting in state A, a hop on each branch transfers the population to B with the two orders contributing the normalized two-time traces \(f(iu)\) and \(f(-iu)\). This follows directly from
+\(\operatorname{Tr}(e^{-\beta H_{\rm A}}e^{iuH_{\rm A}/h}e^{-iuH_{\rm B}/h})/Z_{\rm A,0}\) times \(D^2\). The two same-branch orders give the negatives of these contributions on the A diagonal, since the two forward factors or two backward factors have the same imaginary sign. Starting in B gives \(f_-\) instead. Integrating \(u>0\) yields the generator, acting on column populations,
+\[
+              G=\begin{pmatrix}-k_2&k_{\rm b}\\ k_2&-k_{\rm b}\end{pmatrix}.
+\]
+Factorization and the waiting simplex give the limit \(\sum_l s^lG^l/l!=e^{sG}\). Thus both baths have well-defined positive forward weak-coupling rates for the small \(h\) in question. This kinetic limit does not supply either of the missing cutoff limits of Sections 3--4.
+
+
+\section{Bath Realization and Ohmic Spectral Models}
+\section*{PC-90914. Explicit realization with one system coordinate}
+
+This supplement checks the literal system-plus-bath representation in case (i), in addition to the spin-boson example allowed in the question. It also gives a direct construction for Section 4 of PROOF.md.
+
+\subsection*{1. A continuous density for the equal-cutoff example}
+
+Take the smooth cutoff \(g_0\) of Section 4 strictly positive on \((-2,2)\). In place of the uniform boundedness principle there, choose integers \(T_j\) increasing with \(T_1>2^{12}\), \(T_{j+1}>T_j^4\) and \(\log T_j>j^3\). On positive frequencies set
+\[
+       a_j(x)=j^{-1}\chi_j(x)\sin(T_jx),\qquad a=\sum_{j\ge1}a_j .
+\]
+Take \(0\le\chi_j\le1\) smooth, supported on \([T_j^{-3/4},T_j^{-1/2}]\), equal to one on \([2T_j^{-3/4},T_j^{-1/2}/2]\), and \(\|\chi_j'\|_\infty\le C T_j^{3/4}\). These follow by scaling a smooth step at each end. Supports are disjoint and \(a\) is continuous with \(a(0)=0\). When choosing each \(T_j\), also require
+\[
+                |L_{T_j}(a_1+\cdots+a_{j-1})|\le1
+\]
+by the Riemann--Lebesgue lemma. The new contribution to the sine integral obeys
+\[
+ L_{T_j}(a_j)\ge j^{-1}\int_{2T_j^{1/4}}^{T_j^{1/2}/2}
+               \frac{\sin^2 u}{u}\,du
+           \ge \frac{\log T_j}{8j}-O(1/j).
+\]
+The future tail has absolute contribution at most \(T_j T_{j+1}^{-1/2}\). Thus the Dirichlet integrals are unbounded above.
+
+Moreover \(x a_j(x)\) has supremum at most \(T_j^{-1/2}\) and Lipschitz constant at most \(C' T_j^{1/2}\). The minimum of the oscillation bound and Lipschitz bound gives a common H\"older bound of exponent \(1/2\). Since the supports are disjoint and the functions vanish at their endpoints, \(x a(x)\) satisfies the same bound up to a factor two. Consequently both the smooth first choice and the explicit second choice of Section 4 give a continuous positive \(J(x)=x g(x)\) on \(0<x<2\), zero outside the band, with a H\"older extension of exponent \(1/2\) by zero at the ends. The parameter \(b\) is fixed before defining the density.
+
+\subsection*{2. Reaction-coordinate transformation}
+
+Choose \(F>0\) so that
+\[
+             d\mu(x)=\frac{2x J(x)}{\pi F^2}\,dx
+\]
+has mass one. On the real space \(L^2(\mu)\) let \(K\) denote multiplication by \(x^2\), and let \(e\) be the constant unit vector one. This \(K\) is the oscillator stiffness operator. Take equal unit masses and diabatic potentials
+\[
+     \tfrac12\langle Q,KQ\rangle+F\langle e,Q\rangle,\qquad
+     \tfrac12\langle Q,KQ\rangle-F\langle e,Q\rangle-\epsilon.
+\]
+Their symmetric force density in normal modes gives exactly \(J\), since the spectral density in the convention of Eq. (E.2) is \(\pi F^2 d\mu(x)/(2x\,dx)\). Both partition factors cancel except for the bias. Their relative reorganization energy is \(2F^2\langle e,K^{-1}e\rangle=\Lambda\), with the inverse understood as a quadratic form. These equalities can equally be taken in the finite-mode approximation before the continuum limit.
+
+Use \(X=\langle e,Q\rangle\) as the finite system coordinate. In \(e\oplus e^\perp\) write
+\[
+             K=\begin{pmatrix}a&h^*\\h&B\end{pmatrix}.
+\]
+This is a harmonic system with potentials \(a X^2/2\pm FX\) and bias on the second surface, coupled bilinearly by \(X\langle h,Q_\perp\rangle\) to a common harmonic bath. The bare curvatures are positive. The relaxed curvature after completing the bath square will be positive as well. The mass-weighted change of coordinates is orthogonal, hence preserves the kinetic term. The seam is \(X=-\epsilon/(2F)\). At the seam with relaxed bath, the forces from the two gradients are parallel with the product gradient larger in magnitude, by \(\epsilon>\Lambda\).
+
+To check the residual bath define
+\[
+ S(z)=\langle e,(K-z)^{-1}e\rangle
+      =\int_0^4\frac{J(\sqrt t)}{\pi F^2(t-z)}\,dt,\qquad
+ U(z)=\langle h,(B-z)^{-1}h\rangle=a-z-S(z)^{-1}.
+\]
+The second equality follows from the Schur complement. The density in \(S\) is H\"older continuous of exponent \(1/4\) after extension by zero on the real line. Thus its Cauchy transform has continuous upper boundary values, with imaginary part \(J(\sqrt t)/F^2\) on \([0,4]\). For a direct verification, subtract the value of the density at the evaluation point on a fixed symmetric neighborhood. The remaining integrand is bounded by a constant times \(|u|^{-3/4}\) at separation \(u\). The constant part gives the imaginary boundary term by integration, and the outer integral is continuous. The same bounds give uniform convergence on compact sets.
+
+The function \(S\) has no zero on that boundary. Its imaginary part is positive in the open band, and the endpoint values \(S(0)>0,\ S(4)<0\) are finite by the H\"older bound. Outside the band the integrand has one sign. Hence \(U\) also has continuous upper boundary values. By integrating the Poisson kernel against a compactly supported test function, the spectral measure of \(B\) at \(h\) has density \(\operatorname{Im}U(t+i0)/\pi\), with no singular part. It follows that the residual system-bath spectral density is
+\[
+      J_{\rm bath}(x)=\operatorname{Im}U(x^2+i0)
+                     =\frac{J(x)}{F^2|S(x^2+i0)|^2}.
+\]
+The factor here follows from transforming \(t=x^2\) back to oscillator frequencies and multiplying the force measure by \(\pi/(2x)\). This density is continuous, supported on \([0,2]\), and Ohmic with positive coefficient \(g(0)/(F^2 S(0)^2)\). Also \(a-U(0)=1/S(0)>0\), as required for the relaxed curvature. This construction stays within the finite-system, bilinearly coupled continuum of case (i).
+
+
+\section{Simultaneous Failure of Both Components and Their Sum}
+\section*{PC-90914. Combining the two cutoff expressions}
+
+This note uses the notation and the spectral densities of PROOF.md. Even combining the two integrals \textbf{before} sending the rectangular cutoffs to infinity does not give a joint limit for either separate component or their sum. The equal-cutoff behavior differs, as shown below.
+
+Write \(A(T_0,T_1)\) for the subtracted first expression in that proof. Write \(B_0(T_0,T_1)\) for the second bracket, excluding \(A\). Thus at finite cutoffs the two proposed physical components are \(-A\) and \(A+B_0\), and their sum is \(B_0\). Set
+\[
+ G(y,r,t)=D^4 e^{-S_B(iy,ir,z)/h},\qquad
+ B_0=k_2^2T_0+k_2 k_{\rm b}T_1
+      -2\operatorname{Re}\int_0^{T_0}dy\int_0^{T_1}dr\int_{\mathbb R} G(y,r,t)\,dt .
+\]
+The minus sign comes from \(i^2=-1\).
+
+\subsection*{1. All three joint limits fail}
+
+As \(y\to\infty\) at fixed \(r,t\), \(G\to f(ir)f(z-ir)\). More precisely, by (1) and the expression of \(S_B\),
+\begin{equation*}
+\begin{split}
+ G &=f(ir)f(z-ir)e^R,\qquad
+ R=\int_0^\infty\big[k_c(\omega)\cos(y\omega)+k_s(\omega)\sin(y\omega)\big]\,d\omega ,\\
+ k_c&=\frac{K(\omega)}h
+      [\cosh(a\omega)+\cosh(c\omega)-\cosh((a+ir)\omega)-\cosh((c-ir)\omega)],\\
+ k_s&=-\frac{iK(\omega)}h
+      [\sinh(a\omega)+\sinh(c\omega)-\sinh((a+ir)\omega)-\sinh((c-ir)\omega)],
+ \qquad a=b/2-z,\quad c=b/2 .
+ \end{split}                                                        \tag{1}
+\end{equation*}
+Both coefficients are integrable. For \(k_c\) the bracket is \(O(\omega^2)\) at zero, and for \(k_s\) it is \(O(\omega^3)\). Apply the Riemann--Lebesgue lemma.
+
+A uniform decay estimate for \(y,r\ge0\) is
+\begin{equation*}
+|G(y,r,t)|\le C \exp[-c_0\max(|t|,\min(y,r))].              \tag{2}
+\end{equation*}
+Indeed removing the real shifts in \(\operatorname{Re}S_B\) costs only a bounded amount. With \(H(x)=1-\cos(x\omega)\) the multiplier of \(K(\omega)\cosh(b\omega/2)\) then becomes
+\[
+   H(t+y)+H(r)+H(y)+H(t-r)-H(t+y-r)-H(y+r).
+\]
+It equals \(\tfrac12|1-e^{ir\omega}+e^{i(r+y)\omega}-e^{i(y+t)\omega}|^2\). Therefore the same low-frequency comparison as in Section 2 of PROOF.md applies. Its integral against \(\omega^{-2}d\omega\) equals \(\pi/2\) times
+\[
+                   |t+y|+|t-r|-|t+y-r| .
+\]
+For \(-y\le t\le r\) this equals \(y+r-|t+y-r|\), at least \(\max(|t|,\min(y,r))\). Outside that interval it equals \(|t|\). This proves (2).
+
+Dominated convergence for fixed \(T_1=R_1\) and averaging in \(y\) yield
+\[
+ \lim_{T_0\to\infty}B_0(T_0,R_1)/T_0
+        = k_2^2-H_B(R_1),\qquad H_B(R_1)=2k_2\operatorname{Re}\int_0^{R_1} f(ir)\,dr .
+\]
+The inner integral in \(t\) of \(f(z-ir)\) is \(k_2\). Together with Section 3 of PROOF.md the three slopes of \(-A,A+B_0,B_0\) are therefore
+\[
+              k_2^2-H(R_1),\qquad H(R_1)-H_B(R_1),\qquad k_2^2-H_B(R_1).
+\]
+All are real analytic in \(R_1\). The outer two are nonzero at zero. For the middle one,
+\[
+         H'(0)=4\int_\mathbb R f(\tau_p+it)^2\,dt,\qquad
+         H_B'(0)=2k_2 D^2 .
+\]
+Put \(S=Q(\tau_p)-\epsilon\tau_p>0\), positive by strict concavity and comparison with time zero. The same Laplace estimate as in (5) of PROOF.md gives \(H'(0)/H_B'(0)\sim\sqrt2\, e^{-S/h}\). Thus for all sufficiently small \(h\) the two derivatives differ. Choose arbitrarily large \(R_1\) outside the discrete union of the three zero sets, then \(T_0\) sufficiently large. In this way all three quantities become unbounded in magnitude along one common sequence with both cutoffs tending to infinity. This argument works also with the Gaussian density of RATE.md.
+
+\subsection*{2. Equal cutoffs}
+
+For either compactly supported example, the same analysis as in (7) of PROOF.md gives
+\begin{equation*}
+B_0(T,T)=C'_h-\frac{M^2+e^{-\epsilon b/h}(b k_2-M)^2}{h}
+                      \int_0^\infty m(\omega)\frac{\sin(T\omega)}{\omega}\,d\omega
+                +o(1).                                              \tag{3}
+\end{equation*}
+We include the details of the signs, since the two proposed components have different behavior under this change of prescription.
+
+On \(0\le r\le y\le T\), the constant term \(f(ir)f(z-ir)\) supplies \(-Tk_2^2\) and a finite constant after multiplying by \(-2\operatorname{Re}\). This uses \(\operatorname{Re}\int_0^\infty f(ir)\,dr=k_2/2\) and exponential tails. The nonlinear remainder in (1) is absolutely integrable by (2) and Plancherel as in PROOF.md. Indeed both kernels have \(L^2\) norms bounded by a polynomial in \(|t|+r\) by Taylor expansion. The linear sine term is integrable after the \(y\) integration in the sense that \(k_s/\omega\) is bounded by a fixed polynomial in \(|t|+r\) on the finite frequency band. Its oscillatory upper boundary tends to zero, leaving a finite constant. The lower boundary at \(y=r\) in the cosine term also gives a finite constant.
+
+For the upper boundary of the cosine term use
+\[
+          k_c(\omega)=\frac{m(\omega)}h\,ir(z-ir)
+                     +O_h\big(\omega^2m(\omega)(1+|t|+r)^4\big).
+\]
+After division by \(\omega\) the error is integrable against the exponentially decaying factor. The leading coefficient uses
+\[
+   -2\operatorname{Re}\int_0^\infty dr\int_\mathbb R dt\,
+               ir f(ir)(z-ir) f(z-ir)=-M^2 ,
+\]
+by the shift identity and conjugation. On \(0\le y\le r\le T\), replace \(z\) by \(b-z\), exchange \(y,r\), use \(f_-\), and multiply by \(e^{\epsilon b/h}\). This symmetry follows directly from \(S_B\) and \(Q(u)=Q(b-u)\). It gives the other constant slope and the term \(-e^{\epsilon b/h}M_-^2\) in (3).
+
+Consequently \(A+B_0\) has a finite equal-cutoff limit even for the rough example of MODEL.md, since the oscillatory coefficients cancel. But \(-A\) and \(B_0\) are unbounded along the same equal-cutoff sequence there. For smooth cutoff the sine integral converges and all three equal-cutoff limits exist. These observations do not change the failure of the original joint limits.
+
+
+\section{Analyticity of the Physical Relaxation Rate}
+\section*{PC-90914. A joint-limit example with an analytic physical relaxation rate}
+
+A possible stronger reading of weak-coupling kinetics asks that the actual population relaxation rate admit a power expansion through fourth order. Here we obtain this property while the joint limit of the proposed component still fails. This proof only concerns the obstruction in Section 3 of PROOF.md. It does not need the rough spectrum of Section 4.
+
+\subsection*{1. A Gaussian cutoff}
+
+Take \(J(x)=x e^{-x^2}\) for \(x\ge0\), in fixed frequency units. In Sections 1--3 and 5 of PROOF.md replace compact support by this Gaussian tail. All estimates there still hold. Every extra real shift over a bounded set costs at most an exponential in the frequency, integrable at infinity against the Gaussian. At zero the same cancellations and the same positive Ohmic coefficient apply. Thus \(A(T_0,T_1)\) has no finite joint limit for any sufficiently small \(h\).
+
+The reaction-coordinate construction of MODEL.md also applies. Here \(K\) is unbounded, but the constant vector \(e\) belongs to its domain by Gaussian decay, the off-diagonal block is bounded and the diagonal compression \(B\) is self-adjoint. Indeed subtracting the bounded off-diagonal operator leaves a self-adjoint block diagonal operator on a domain stable under projection onto \(e\). The density of \(S\) is positive at every positive \(t\) and \(S(0)>0\). The boundary-value proof is local and gives the same residual bath density. For large \(t\), \(\operatorname{Re} S(t+i0)=-1/t+O(t^{-2})\). Integrate first on \([0,t/2]\) using the finite first moment. On \([t/2,3t/2]\) subtract the density at \(t\) in the principal value, using exponential decay of the derivative. The remaining tail is exponentially small as well. Consequently \(J_{\rm bath}(x)=O(x^5e^{-x^2})\), which has the required super-exponential cutoff.
+
+We now prove the following property at each fixed positive \(h,\beta\) with \(k_2>0\). Multiply \(\Delta\) by a real \(\lambda\). For sufficiently small nonzero \(\lambda\), the population matrix at physical time \(t\), with each column initialized at its respective diabatic thermal equilibrium, satisfies
+\begin{equation*}
+P(t)=\pi(\lambda)\mathbf1^T+C(\lambda)e^{-\kappa(\lambda)t}
+                                     +O_\lambda(e^{-c t}) ,           \tag{1}
+\end{equation*}
+with \(c>0\) independent of small \(\lambda\). The equilibrium column \(\pi\) and \(\kappa\) are analytic in \(\lambda^2\) near zero. Moreover
+\[
+ \kappa(\lambda)=\lambda^2(k_2+k_{\rm b})+O(\lambda^4),
+ \quad
+ \pi(0)=\frac{(k_{\rm b},k_2)^T}{k_2+k_{\rm b}}.
+\]
+Thus the forward rate determined by the relaxation exponent and asymptotic population, \(\kappa(\lambda)\pi_{\rm B}(\lambda)\), has a finite expansion beginning at \(\lambda^2 k_2\), including a fourth-order coefficient. The failure of the proposed joint subtractions is compatible with this expansion.
+
+\subsection*{2. Bath correlations between time intervals}
+
+Use the chronological pairs of Section 5 of PROOF.md. Call their physical intervals \(I_i\) with lengths \(u_i\). Let \(y_i\ge0\) be the waiting time between \(I_i\) and \(I_{i+1}\), and \(d_{ij}\) the distance between intervals. For any fixed path, the bath weight is
+\[
+                    \exp\left(\sum_i L_i+\sum_{i<j}V_{ij}\right),
+\]
+where \(L_i\) contains its single-pair terms and \(V_{ij}\) the cross terms from the real quadratic form and the Weyl phase. Free bias factors have modulus one and multiply over single intervals. Two estimates will be used.
+
+First, there are \(a,C>0\) with
+\begin{equation*}
+|V_{ij}|\le C e^{-a d_{ij}} .                \tag{2}
+\end{equation*}
+Indeed the cross term from (8) of PROOF.md integrates over \(I_i\times I_j\) the cosine transform of a constant times \(x e^{-x^2}\coth(bx/2)\), up to interval signs. This multiplier is even, analytic in \(|\operatorname{Im}x|<2\pi/b\) with removable singularity at zero and integrable on every fixed interior horizontal line. Shifting the Fourier contour gives exponential decay. Integrating that decay on disjoint intervals costs at most a fixed multiple of \(e^{-a d_{ij}}\), independent of their lengths. For the Weyl phase, pair the two later hops as in Section 5 of PROOF.md. The difference of two sines is the integral of the derivative along the later interval. The resulting cosine transform is that of a constant times \(e^{-x^2}\), evaluated at distances from each earlier endpoint. This proves (2) also for the imaginary part.
+
+Second, for any partition of the \(l\) intervals into groups, delete the interactions between different groups. The absolute weight still obeys
+\begin{equation*}
+\exp\left(C_0 l-c_0\sum_i u_i\right) .             \tag{3}
+\end{equation*}
+The real quadratic form within each group is precisely (8) for the signed indicator of that group's intervals. The proof of (9) there needs only the number of intervals and the sum of their lengths. Multiplying gives (3). The estimate also holds for an exponent which is any convex combination of these partition exponents.
+
+\subsection*{3. Forest expansion and chronological blocks}
+
+For fixed times and path, expand the interaction exponential in forests \(F\) on the \(l\) intervals. Its term for \(F\), including the single-pair exponent, is
+\begin{equation*}
+\int_{[0,1]^{F}}\prod_{e\in F}(V_e\,dt_e)
+       \exp\left(\sum_i L_i+\sum_{i<j}w_{ij}V_{ij}\right) .             \tag{4}
+\end{equation*}
+Here \(w_{ij}\) is zero between distinct components and is the minimum edge parameter on the path from \(i\) to \(j\) within a component.
+
+For a direct derivation start with all pair weights equal to one. Lower the common weight of all edges between current components to zero by the fundamental theorem of calculus. The endpoint term stops that step. Each derivative term selects an edge between distinct components at weight \(t\), gives a factor \(V_e\,dt\) and merges the two components. Freeze all internal weights and continue lowering the remaining common weight from \(t\). Initially each vertex is a component. The construction terminates after at most \(l-1\) derivatives. For any forest the parameter orderings from these integrations partition its unit cube up to null sets and give precisely the stated \(w_{ij}\). Also \(w_{ij}\) is the integral over \(r\in[0,1]\) of the indicator that \(i,j\) are connected by edges with \(t_e\ge r\). Thus (3) applies to (4).
+
+A chronological cut separates vertices \(1,\ldots,i\) from the rest. At any cut crossed by no edge the weight factors into a product of the two forest weights, since all cross parameters vanish. The electronic paths also concatenate there, with the diagonal label as the common index. In the translated oscillator picture the free phases depend only on the intervals, and the pair interactions depend only on their time differences and branch choices. Therefore each forest uniquely decomposes into consecutive blocks with every internal chronological cut crossed. Sum the weights for a single such block of size \(l\) over paths and forests, including electronic factors but excluding \(\lambda^{2l}\). Integrate against
+\[
+             \exp[-z(\sum u_i+\sum_{i<l}y_i)]\prod_i du_i\prod_{i<l}dy_i
+\]
+on the positive orthant. Call the resulting two-by-two matrix \(B_l(z)\), with input and output diagonal labels. No waiting time outside the block is included.
+
+\subsection*{4. Uniform bound on the block series}
+
+There are \(c_1,C_1>0\) such that \(B_l(z)\) is analytic for \(\operatorname{Re}z>-c_1\), with norm at most \(C_1^l\) on the closed half-plane. To prove this, take \(c_1<\min(c_0/2,a/4)\). The integrals over \(u_i\) cost only a constant per vertex by (3). Electronic factors cost at most \((4D^2)^l\) including all branch choices. Edge constants in (2) cost at most \(\max(1,C)^l\).
+
+For the remaining exponential terms put \(x_1=0,\ x_i=\sum_{j<i}y_j\). Since \(d_{ij}\ge |x_i-x_j|\) and every cut is crossed,
+\[
+  \sum_{ij\in F} d_{ij}\ge\sum_{i<l}y_i=x_l .
+\]
+After absorbing the waiting-time Laplace factor we can thus bound the integrand by
+\[
+                 e^{-a x_l/4}\prod_{ij\in F}e^{-a|x_i-x_j|/2}.
+\]
+Now sum over all forests, dropping the cut restriction. This enlarged sum is symmetric in \(x_2,\ldots,x_l\) if \(x_l\) in the first exponential is replaced by the maximum. Hence its integral on the ordered simplex equals \(1/(l-1)!\) times the integral over all nonnegative \(x_2,\ldots,x_l\).
+
+For each forest with \(r\) components choose one root per component, including vertex one. Bound the first exponential using just the maximum of the root positions. Integrate out the other vertices from the leaves inwards at cost at most \(4/a\) per nonroot. The \(r-1\) free root positions have integral \((r-1)!(4/a)^{r-1}\). The number of forests at this \(r\) is bounded by \(\binom{l-1}{r-1} l^{l-r}\), by choosing roots and a parent for each nonroot. Including the divisor from symmetrization gives an overall bound
+\[
+          (4/a)^{l-1}\sum_{r=1}^{l}\frac{l^{l-r}}{(l-r)!}
+                   \le (4/a)^{l-1}e^l .
+\]
+This proves the block bound and analyticity by dominated integration.
+
+\subsection*{5. Resolvent and physical rate}
+
+Consequently \(B(z,\lambda)=\sum_{l\ge1}\lambda^{2l} B_l(z)\) is bounded by \(O(\lambda^2)\) on the half-plane for small \(\lambda\). Laplace transforming the full population expansion gives
+\begin{equation*}
+\widehat P(z)=(zI-B(z,\lambda))^{-1}.                  \tag{5}
+\end{equation*}
+Indeed each initial, intervening and final waiting interval outside blocks contributes \(1/z\). Concatenating blocks yields the geometric series. For \(\operatorname{Re}z\) large the unexpanded Dyson series is absolutely integrable, and the block expansion is absolutely integrable there by the same bounds applied before cancellation. Equivalently one can compare coefficients at each finite order there. Identity (5) gives the continuation.
+
+Conservation of total population implies \(\mathbf1^T B(z,\lambda)=0\), first for large \(z\) by (5), then everywhere by analyticity. Thus write
+\[
+        B=\begin{pmatrix}-u&v\\u&-v\end{pmatrix},\qquad b_1=u+v .
+\]
+The first coefficient \(B_1(0)\) is the generator of Section 5 of PROOF.md by the single-pair calculation. The determinant in (5) is \(z(z+b_1(z,\lambda))\). Besides the equilibrium pole at zero, the only pole for \(\operatorname{Re}z\ge-c_1/2\) is at \(z=-\kappa(\lambda)\). Indeed a zero of the second factor must have modulus \(O(\lambda^2)\), and the implicit function theorem gives the unique simple root near zero. It is real for real \(\lambda\) by reality of the population matrix, and
+\[
+                  \kappa(\lambda)=\lambda^2(k_2+k_{\rm b})+O(\lambda^4).
+\]
+The residue at zero equals \(\pi(\lambda)\mathbf1^T\), with \(\pi=(v(0,\lambda),u(0,\lambda))^T/b_1(0,\lambda)\). Dividing out \(\lambda^2\) proves analyticity and the claimed value at zero. The second residue is nonzero since on the zero-sum line the resolvent is multiplication by \(1/(z+b_1)\).
+
+To invert, first subtract \(I/(z+2c_1)\). The difference is \(O(|z|^{-2})\) uniformly for large \(|z|\) in the closed strip down to \(-c_1/2\) by the bound on \(B\). Shift the inversion contour to that line, taking the two residues. Absolute integrability there gives (1) with \(c=c_1/2\), and the subtracted exponential decays faster. This completes the argument for the analytic-rate example.
+
+
+\section{Independent Audit Summary (PROOF, MODEL, BOTH, RATE)}
+\section*{PC-90914. Independent review}
+
+Reviewed \texttt{PROOF.md}, \texttt{MODEL.md}, \texttt{BOTH.md}, and \texttt{RATE.md} against the official PC-90914 problem statement and G. Trenins and J. O. Richardson (arXiv:2202.08874v2, Eqs. (36), (41), (95)--(99), (E.2)--(E.4)). The supplementary modified-prescription modules (\texttt{WINDOWS.md}, \texttt{DIAGONAL.md}, \texttt{GAUSSIAN.md}, \texttt{NONCONDON.md}) are outside the scope of this review.
+
+\textbf{Conclusion.} The two separate relative errors requested for the full stated class cannot be defined. This is a complete negative answer under the displayed time limits. It leaves open variants that impose convergence independently or prescribe another regularization. It gives no positive semiclassical formula on such restricted classes.
+
+\subsection*{Checks}
+
+\begin{itemize}
+\item The problem expressly includes the spin-boson limit with constant coupling. The fixed bias can be chosen at \(Q'(-b/4)\), or at \(Q'(-\delta b)\) with a smaller fixed \(\delta>0\) to stay close to the ordinary inverted regime. All choices can be made before \(h\to0\). If a visibly anharmonic coordinate is desired, append a decoupled bound oscillator with the same strictly convex potential \(x^2+x^4\) on both surfaces. Its trace cancels, and along the zero path its linearization has no periodic zero mode. This optional extension preserves the constant-coupling benchmark.
+\item MODEL.md has the correct factors for a symmetric force \(\pm F\). The static displacement has finite energy even though its ordinary kinetic norm diverges. SADDLE.md verifies the seam, stationary paths and Hessian in appropriate variables. It covers zero-length B segments and the separate Gaussian example. The two Hessian checks in PROOF.md agree with direct differentiation.
+\item The arm limit at fixed transverse coordinates gives the stated factorization. A stronger explanation in the question, taking the whole transverse integral first, is invalid. For example \(\int C(y,r,t)\,dt\to\int F'(t,y)\,dt\) as \(|r|\to\infty\), by the opposite factorization and domination in \(t\). This real analytic function of \(y\) has integral \(k_2 k_{\rm b}>0\). Away from isolated zeros the transverse integral therefore diverges already at fixed \(y\). The proposed displayed finite-window limits can be tested directly, without that assertion.
+\item The oblique rectangles are admissible because the displayed limits let both bounds tend independently to infinity. The factor \(1/2\), both ends of the first arm, and the unit Jacobian give \(H(R)\). Its analyticity precludes exact cancellation for all large \(R\). B.md independently checks the second expression, including the case where it is combined before taking limits. The derivative ratio at zero and the common divergence sequence in BOTH.md are correct.
+\item For equal cutoffs the exponential triangular bound controls every polynomial moment of the transverse variables. Plancherel controls the exponential remainder at fixed transverse coordinates, and the fourth-order Taylor error divided by frequency is integrable. The surviving divergent term has coefficient \([M^2+e^{-\epsilon b/h}(bk_2-M)^2]/h>0\) in \(A\). The additional B bracket has the negative of this coefficient. The explicit spectrum in MODEL.md gives the required divergence. Its separated supports and uniform H\"older bounds also justify the continuous residual bath via the Schur transform.
+\item The kinetic limit uses total variation of a signed union of disjoint intervals. The \(O(l)\) high-frequency error in (9), the ordered waiting simplex volume, and the later-pair cancellation of phases are sufficient for termwise limits. RATE.md gives a stronger analytic rate for a Gaussian example. For each group in a partition the same signed-interval estimate applies. The forest weights average such partitions. With every chronological cut crossed, the sum of edge distances dominates the total waiting time. The root count and the ordered-simplex divisor give the stated exponential bound per block. The pole expansion follows from conservation and the uniform small block norm. The rough equal-cutoff example uses only the leading kinetic limit. Analyticity of its physical rate beyond leading order is unproved here and unnecessary for the original independent-window question.
+\end{itemize}
+
+\subsection*{Finite-mode check}
+
+Running Python (\texttt{mpmath}) with \texttt{scripts/check.py} gave 90 successful comparisons. The maximum scaled difference was \(4.95\times10^{-54}\) at 65-digit working precision. The test solves the mixed position and velocity equations and compares the stationary action with the two arm factorizations. It includes signed, complex and collapsed times and frequencies from \(2\times10^{-6}\) to \(5\). It checks conventions only. The proofs of the infinite-time and continuum results are analytic.
+
+
+\section{Independent Continuum Stationary-Loop Verification}
+\section*{PC-90914. Stationary loops in the continuum}
+
+This note verifies nondegeneracy for the examples in MODEL.md. It allows signed segment times and collapsed segments. Use that file's \(K,\mu,F,e,X\), and write \(\nu\) for frequency. All claims refer to a loop with one hop pinned in time.
+
+\subsection*{Energy space and seam}
+
+Write \(H=L^2(d\mu)\) and let \(E\) be the completion of \(H\) in the norm \(\|\nu Q\|_H\). This is the natural static energy space. By the Ohmic assumption,
+\[
+ S_0=\int \nu^{-2}d\mu=S(0)<\infty,\qquad
+ \int\nu^{-4}d\mu=\infty.
+\]
+In particular \(X=\int Q\,d\mu\) is continuous on \(E\), and the relaxed configuration at given \(X\) is \(Q=X/(\nu^2 S_0)\). This follows from equality in Cauchy--Schwarz. This configuration belongs to \(E\), and its truncations at positive infrared cutoffs converge to it in \(E\). At the minimum-energy crossing \(X=-\epsilon/(2F)\), the two gradients, acting on finite kinetic displacements, are
+\[
+                KQ\pm Fe=F(-\epsilon/\Lambda\pm1)e,\qquad
+                \Lambda=2F^2S_0.
+\]
+Thus the specified inequalities hold.
+
+\subsection*{A nonsingular choice of endpoint variables}
+
+Consider \(m\) cyclic segments with signed real times \(a_j\) of sum \(b>0\). At frequency \(\nu\) a segment has potential \(\nu^2 q^2/2+\sigma Fq+c_\sigma\) with \(\sigma=+1,-1\) on A,B respectively, \(c_+=0,\ c_-=-\epsilon\). The measure \(\mu\) has unit mass. Write
+\[
+ D_a=\operatorname{sech}(\nu a),\qquad T_a=\tanh(\nu a)/\nu.
+\]
+The type-two generating function for the Euclidean flow, with incoming position \(q\) and outgoing velocity \(p'\), is
+\begin{equation*}
+W_a(q,p')=D_a qp'-\tfrac12\nu^2T_a q^2+\tfrac12T_a p'^2
+    -\sigma F\left(T_a q+\frac{1-D_a}{\nu^2}p'\right)
+    +\frac{F^2(a-T_a)}{2\nu^2}-a c_\sigma.                    \tag{1}
+\end{equation*}
+Indeed \(p=\partial_q W_a,\ q'=\partial_{p'}W_a\) give the flow of \(\dot q=p,\ \dot p=\nu^2q+\sigma F\). The constant follows by translating \(q\) by \(\sigma F/\nu^2\) and integrating the shifted potential constant. Equivalently \(q'p'-W_a\) evaluated on a segment is \(\int_0^a (\dot q^2/2+V)\,ds\), directly by integration by parts. At \(a=0\) this is the identity map with \(W_0=qp'\).
+
+Take \(q_j=Q+v_j,\ v_1=0\), with \(u=\nu Q,\ v_2,\ldots,v_m,\ p_1,\ldots,p_m\) in \(H\). The loop action is
+\begin{equation*}
+{\cal S}=\int\sum_j [q_{j+1}p_{j+1}-W_{a_j}(q_j,p_{j+1})]\,d\mu .         \tag{2}
+\end{equation*}
+Keep the indicated difference together. Its two mixed terms combine to
+\((v_{j+1}-v_j)p_{j+1}+(1-D_{a_j})q_jp_{j+1}\).
+All quadratic coefficients in the chosen variables are bounded and extend continuously to zero frequency. The linear coefficient involving \(u\) is \(O(1/\nu)\) in \(H\). Also \(a-T_a=O(\nu^2)\). These bounds persist under time derivatives locally in real \(a_j\). Thus (2) is smooth even when a segment collapses.
+
+At each \(\nu>0\), stationarity in positions and velocities gives exactly the cyclic matching equations of the flow. The homogeneous Hessian has trivial kernel because the multipliers of the combined linearized flow are \(e^{\pm b\nu}\), both distinct from one. At \(\nu=0\) the limiting quadratic part in the chosen variables is
+\[
+             \frac b2u^2+\sum_j\left[(v_{j+1}-v_j)p_{j+1}
+                                      -\frac{a_j}2p_{j+1}^2\right].
+\]
+In its kernel \(u=0\), all velocities agree, and \(v_{j+1}-v_j=a_j p_{j+1}\). Summing the last equation gives \(bp_1=0\), hence all variables vanish. By continuity on the compact frequency band, the matrix inverse is uniformly bounded. This proves invertibility of the fixed-time Hessian on the product Hilbert space. It also proves existence and uniqueness of a stationary loop with finite action at each choice of times. The internal segment solutions follow by the flow. In particular \(\nu^2 Q\in H\) and the velocities stay in \(H\).
+
+\subsection*{Elimination and the reduced saddle}
+
+For positive segment times complete the square in the finite oscillator Gaussian kernels. Their Hessians are independent of the forces. With all forces zero the trace is the unshifted partition function for total time \(b\), independent of the partition into segments. Hence the force-dependent exponent is the stationary loop action. Normalizing by the A partition function subtracts the all-A stationary action. The resulting phase is exactly the phase in Eqs. (E.3)--(E.4) of the reference used in PROOF.md. In finite modes the same identity extends by real analyticity to arbitrary real signed times of sum \(b\). Formula (2) and its invertible Hessian ensure that there are no exceptional times on this real hyperplane. Passing to the continuum is legitimate by the preceding uniform bounds, since the stationary action density is \(O(1+\nu^{-2})\), integrable against \(\mu\). One may first truncate the infrared and then take ordinary quadratures.
+
+The Hessian in the free times after eliminating the matching variables is the Schur complement of the invertible fixed-time Hessian. Section 2 of PROOF.md gives its nonsingular entries. Thus the full matching and time equations have isolated nondegenerate solutions, including the two-bounce corner of the B phase. For a direct check of the joining condition, differentiation of (1) in \(a\) gives the Euclidean Hamiltonian on the segment. Stationarity under all redistributions of the fixed total time forces the Hamiltonians to agree. At every switch the velocities agree, so the potentials agree as well.
+
+\subsection*{Gaussian ultraviolet cutoff}
+
+For the separate example in RATE.md the support is unbounded. The low-frequency proof is unchanged. At \(\nu\ge1\) use \(q_j,p_j\) directly and take each in
+\[
+ {\cal X}=\bigcap_{n\ge1} L^2([1,\infty),e^{2n\nu}\,d\mu).
+\]
+Work with the matching equations given by the gradient relative to the \(d\mu\) pairing. Their linearization and its inverse preserve \({\cal X}^{2m}\) continuously. This states nondegeneracy for the matching equations and excludes Jacobi fields. No uniform inverse in the unweighted kinetic norm at high frequency is needed.
+
+Here are the bounds. Any matrix multiplier growing at most as \(C e^{C\nu}\) acts continuously on \({\cal X}\). Functions with this growth belong to \({\cal X}\) because the measure has a Gaussian tail. The coefficients in (1) and each of their time derivatives satisfy such bounds locally uniformly in signed times. To invert the Hessian at fixed times set the linearized gradients to \(r_{q_j},r_{p_j}\). With the affine forces dropped this is the recurrence
+\[
+ \binom{q_{j+1}}{p_{j+1}}
+ =
+ U(a_j)\binom{q_j}{p_j-r_{q_j}}+\binom{r_{p_{j+1}}}{0},\qquad
+ U(a)=\begin{pmatrix}
+ \cosh(\nu a)&\sinh(\nu a)/\nu\\
+ \nu\sinh(\nu a)&\cosh(\nu a)
+ \end{pmatrix}.
+\]
+The cyclic condition requires inversion of \(I-U(b)\). Its determinant is \(2-2\cosh(\nu b)\), and its inverse has norm \(O_b(1+\nu)\) on \(\nu\ge1\). All other factors are finite products and sums of \(U(a_j)\). They and every fixed order of their time derivatives grow by at most an exponential on compact sets of times. This proves the claimed inverse bounds. It also gives the unique stationary variables and all their time derivatives with the same growth, so the continuum limit in the elimination proof is justified by Gaussian domination at infinity. The finite-dimensional time Schur complement and the isolation argument still apply.
+
+
+\section{Independent Second-Component Verification}
+\section*{PC-90914. Combining the B integrals before the limit}
+
+Use PROOF.md and its notation. The first component already rules out the requested pair of relative errors. This note checks the second component independently, including a possible change of prescription.
+
+Write \(C_B(y,r,t)=c_{4B}(iy,ir,\tau+it)/Z_{\mathrm A,0}\). Let \(A(Y,R)\) be the subtracted bracket in Section 3 of that file. The proposed second component has two limits. Suppose instead we put the terms inside one limit, writing
+\[
+ B(Y,R)=A(Y,R)+Yk_2^2+Rk_2 k_{\rm b}
+             -2\operatorname{Re}\int_0^Ydy\int_0^Rdr\int_{\mathbb R}dt\,C_B(y,r,t).
+\]
+The minus sign comes from the two differentials. \textbf{This joint limit too fails}, even for smooth density. In contrast, for the compactly supported examples the combined diagonal limit \(B(T,T)\) exists.
+
+\subsection*{Uniform estimates}
+
+Equation (E.4b) and the symmetry of \(Q\) give
+\[
+ S_B=Q(z+iy)+Q(ir)+Q(iy)+Q(z-ir)-Q(z+iy-ir)-Q(iy+ir)-\epsilon z.
+\]
+As in Section 2 of PROOF.md, removing bounded real shifts in the real part costs \(O(1)\). The remaining integrand has the factor
+\[
+ G_B=\tfrac12|1-e^{ir\omega}+e^{i(r+y)\omega}-e^{i(y+t)\omega}|^2 .
+\]
+For \(y,r\ge0\),
+\[
+ \frac2\pi\int_0^\infty G_B\,\omega^{-2}d\omega
+   =|t+y|+|t-r|-|t+y-r|\ \ge\ \max(|t|,\min(y,r)).
+\]
+Indeed outside \([-y,r]\) the result is \(|t|\). Inside it is \(\min(2r-t,2y+t)\). The same low-frequency bound as before yields
+\[
+ |C_B|\le C e^{-c\max(|t|,\min(y,r))}.
+\]
+The following factorization uses \(X=b/2-z,\ L=b/2\):
+\[
+ C_B=f(ir)f(z-ir)\exp R_y,\qquad
+ R_y=\int_0^\infty(k_c\cos(y\omega)+k_s\sin(y\omega))\,d\omega.
+\]
+For \(P=\cosh,\sinh\) set
+\[
+ {\cal D}P=P(X\omega)+P(L\omega)-P((X+ir)\omega)-P((L-ir)\omega).
+\]
+Then \(k_c=(K/h){\cal D}\cosh,\ k_s=(-iK/h){\cal D}\sinh\). Both are integrable at fixed \(t,r\) by cancellation. Thus \(R_y\to0\) at each fixed \(t,r\).
+
+\subsection*{Joint limit}
+
+For fixed \(R>0\) dominated convergence and averaging give
+\[
+ \lim_{Y\to\infty} B(Y,R)/Y=H(R)-2 k_2\operatorname{Re}\int_0^R f(ir)\,dr.
+\]
+The right side is real analytic. Its derivative at zero is
+\[
+ 4\int_{\mathbb R}f(\tau_p+ix)^2 dx-2D^2 k_2 ,
+\]
+since \(H'(0)=2\int f((\tau+it)/2)^2 dt\) and we may shift the contour. The ratio of the first term to \(2D^2 k_2\) is asymptotic to
+\[
+ \sqrt2\exp\!\left[(\epsilon\tau_p-Q(\tau_p))/h\right]\longrightarrow0.
+\]
+This follows by the same Gaussian estimate as (5), with a doubled phase in the first term. Strict convexity of \(\epsilon u-Q(u)\) gives a strictly negative minimum at \(\tau_p\). Thus at each sufficiently small \(h\) the slope is nonzero for arbitrarily large \(R\). The sequence argument in Section 3 of PROOF.md applies. The extra bracket alone also lacks a joint limit, since its slope at \(R=0\) is \(k_2^2\).
+
+\subsection*{Equal cutoffs}
+
+For the compact support examples let \(m=\omega^2K\) as in (7). In the triangle \(0\le r\le y\le T\) the constant term in the extra integral gives
+\[
+ -2\operatorname{Re}\int_0^T (T-r)k_2f(ir)\,dr
+      =-Tk_2^2+\text{constant}+o(1).
+\]
+The Taylor bounds, with fixed real parts and \(P_0=1+|t|+r\), are
+\[
+ k_c=\frac{m}{h}ir(z-ir)+O_h(m\omega^2 P_0^4),
+ \qquad k_s=O_h(m\omega P_0^3).
+\]
+Indeed \(X^2+L^2-(X+ir)^2-(L-ir)^2=2ir(z-ir)\), and the linear sinh terms cancel. Plancherel for the two transforms now bounds \(\int_0^\infty |R_y|^2dy\) by a polynomial in \(P_0\). Both the constant integrand and \(C_B\) decay exponentially in \(r+|t|\) on this triangle. Thus the integral of the remainder of order two and higher converges absolutely as in Section 4 of PROOF.md.
+
+Integrating the linear term in \(y\) gives the factors \((\sin(T\omega)-\sin(r\omega))/\omega\) and \((\cos(r\omega)-\cos(T\omega))/\omega\). The \(k_s\) term and the error in \(k_c\) have integrable coefficients after division by \(\omega\), against the exponential \(f(ir)f(z-ir)\). They hence give finite limits. In the remaining term the lower endpoint is bounded by \(r\), while the upper endpoint allows extending \(r\) to infinity at exponentially small cost times \(T\). Its coefficient multiplying \(\int m\sin(T\omega)\,d\omega/\omega\) is
+\[
+ -\frac2h\operatorname{Re}\int_0^\infty ir f(ir)\,dr
+                    \int_{\mathbb R}(z-ir)f(z-ir)\,dt=-M^2/h.
+\]
+Here the inner integral equals the real constant \(M\), and the remaining half-line real part equals \(M/2\). On the opposite triangle swap \(y,r\), replace \(z\) by \(b-z\) and \(\epsilon\) by \(-\epsilon\), and multiply by \(e^{\epsilon b/h}\). The constant term then gives \(-Tk_2 k_{\rm b}+O(1)\) with convergent remainder, and the second coefficient equals \(-e^{\epsilon b/h}M_-^2/h\). Together these exactly cancel the two terms in (7). Accordingly the diagonal failure in Section 4 concerns the separate limits in the question and the first component. It does not establish a divergence of the combined diagonal B component.
+
+
+\section{Supplementary: Modified Finite-Window Subtraction}
+\section*{PC-90914. A convergent replacement for independent windows}
+
+This note gives an explicit repair for the rectangular cutoffs in the smooth examples. It also specifies exactly which cutoff paths agree with the equal-cutoff prescription. Use the notation of PROOF.md and BOTH.md. For the rate expansion in DIAGONAL.md, GAUSSIAN.md and NONCONDON.md take \(f\) to be the actual normalized two-hop correlation, including its coupling factors.
+
+Consider either raw integral before subtracting the two slopes, using \(Y=T_0,\ R=T_1\). Work on the positive quadrant and integrate out \(t\). For the first choose
+\[
+       F(y,r)=2\int_{\mathbb R} C(y,r,t)\,dt.
+\]
+The factor is \(4/2\) by the two direct-time symmetries. For a nonconstant common coupling the symmetries follow by reversing the cyclic trace in a real coordinate basis and rotating the labels. Equivalently one may sum the four signed quadrants with weight \(1/2\). For the second bracket in BOTH.md choose
+\[
+       F(y,r)=-2\operatorname{Re}\int_{\mathbb R}G(y,r,t)\,dt.
+\]
+In both cases define
+\[
+ f_1(r)=\lim_{y\to\infty} F(y,r),\quad f_2(y)=\lim_{r\to\infty}F(y,r),
+ \qquad H_i(u)=\int_0^u f_i(x)\,dx,\quad h_i=H_i(\infty).
+\]
+The explicit disconnected factors are
+\[
+\begin{array}{lll}
+ \text{first}& f_1(r)=2\int_\mathbb R f(z/2+ir)f(z/2-ir)\,dt,
+    & f_2(y)=2e^{\epsilon b/h}\int_\mathbb R f_-(v+iy)f_-(v-iy)\,dt,\\
+ \text{second}& f_1(r)=-2k_2\operatorname{Re} f(ir),
+    & f_2(y)=-2e^{\epsilon b/h}k_{\rm b}\operatorname{Re} f_-(iy).
+\end{array}
+\]
+Here \(z=\tau+it,\ v=(b-z)/2,\ f_-(u)=e^{-\epsilon b/h}f(b-u)\). Thus \((h_1,h_2)=(k_2^2,k_2 k_{\rm b})\) for the first choice and its negative for the second.
+
+For the smooth compact cutoff in PROOF.md, and for the Gaussian and analytic examples in the other notes,
+\begin{equation*}
+F(y,r)-f_1(r)-f_2(y)\ \in L^1([0,\infty)^2).         \tag{1}
+\end{equation*}
+Indeed on \(y\ge r\ge0\) the term \(f_2(y)\) decays exponentially in \(y\). For \(F-f_1\), before integration in \(t\) both exact and disconnected integrands decay exponentially in \(r+|t|\). When \(y\le4(1+r+|t|)\) this already gives integrability. For larger \(y\), equations (3) of DIAGONAL.md and (2) of NONCONDON.md with the accompanying amplitude bounds give exponential decay in \(y\) of the difference for the analytic cutoffs. For the smooth compact cutoff the Fourier kernels extend smoothly across zero by parity and the cancellations in the phases. Taylor's formula with integral remainder bounds each \(j\)-th frequency derivative of the kernel in \(L^1\) by \(C_{j,h}(1+r+|t|)^{j+3}\). Integrating by parts twice in frequency against the full-line Fourier exponential gives \(O_h((1+r+|t|)^5/y^2)\) for the phase difference. Interpolating the exponentials bounds their difference by this quantity times \(C_h e^{-c_h(r+|t|)}\). This is integrable. The other triangle is identical after reversing the two factors. This proves (1) at every fixed \(h>0\).
+
+Consequently the \textbf{finite-window subtraction}
+\[
+     \int_0^Y\int_0^R F(y,r)\,dr\,dy -Y H_1(R)-R H_2(Y)
+\]
+has a joint limit \(C_*\) equal to the integral of (1). For the original subtraction the precise expansion is
+\[
+   \int_0^Y\int_0^R F(y,r)\,dr\,dy -Y h_1-R h_2
+   =C_*+Y[H_1(R)-h_1]+R[H_2(Y)-h_2]+o(1) .
+\]
+The remainder tends to zero uniformly as \(\min(Y,R)\to\infty\). Both terms in square brackets decay exponentially in their arguments. On \(Y\ge R\) the second product tends to zero automatically, so the first product tending to zero is necessary and sufficient for agreement with \(C_*\). On \(R\ge Y\) the roles reverse. In particular, all paths with \(\log(\max(Y,R))=o(\min(Y,R))\) yield \(C_*\), including equal cutoffs.
+
+The constructive formulas in the other notes therefore also hold under this replacement with independently growing windows. This modification requires subtracting the actual disconnected correlations at finite windows. The original problem specifies only their infinite-window slopes. For the merely continuous rough example of MODEL.md the proof of (1) does not apply, and the divergence at equal cutoffs persists under the replacement because the two correction products there vanish.
+
+
+\section{Supplementary: Diagonal Leading Equivalents for Analytic Ohmic Densities}
+\section*{PC-90914. A positive result under a changed cutoff prescription}
+
+Sections 3--4 of PROOF.md disprove the requested universal statement. Here is a separate, constructive result for a class of analytic spin-boson baths when \textbf{both cutoffs are explicitly set equal}. This choice changes the question. The two individual leading formulas have vanishing relative errors for those baths, with no analytic continuation of a divergent time integral.
+
+\subsection*{1. Model and formulas}
+
+Use PROOF.md and BOTH.md, including their definitions of \(A,B_0\) at finite cutoffs. Use fixed \(b=\beta h>0,\ h=\hbar\), real constant coupling \(\Delta\ne0\), \(D=\Delta/h\). Choose a prescribed product time \(p<0\), and put
+\[
+ L=b/2,\quad \ell(\omega)=\cosh((L-p)\omega),\quad c(\omega)=\cosh(L\omega).
+\]
+For any fixed \(a>0\) and sufficiently small fixed \(\sigma>0\), take
+\[
+ K(\omega)=\frac{a e^{-(\omega/\sigma)^2}}{\ell(\omega)-c(\omega)},\qquad
+ J(\omega)=\frac\pi4\omega^2\sinh(L\omega)K(\omega),\qquad
+ \epsilon=Q'(p).
+\]
+This gives an Ohmic density with a Gaussian tail. Since \(Q''<0\), the bias is strictly inverted and \(\tau_p=p\). The spectral density and bias are held fixed throughout the limit. The system-coordinate construction of MODEL.md works with the Gaussian extension in RATE.md. The density of the Stieltjes transform there and its derivative again decay exponentially at high squared frequency. In Sections 2--4 of PROOF.md and BOTH.md the same estimates hold because Gaussian decay absorbs every fixed exponential in frequency.
+
+Write \(p_A=\tau_A\) for the four-bounce time in Section 2 of PROOF.md and let
+\[
+  S=Q(p)-\epsilon p,\qquad S_*=S_A(0,0,p_A),\qquad
+  H_A=-S_A''(0,0,p_A),\quad H_2=-Q''(p),\quad d=Q''(0)-Q''(p).
+\]
+The double prime on \(S_A\) denotes its Hessian in the three arguments. It follows from the expressions there that \(H_A\succ0,\ H_2>0,\ d>0\). Each of the three imaginary integration directions at the four-bounce point gives a positive quadratic variation. At the two-bounce corner the direct times have mixed term \(d\,yr\) on the positive quadrant. The time Jacobian for that integral is \(i^2=-1\).
+
+Define the modified components by
+\[
+ K_A=-\lim_{T\to\infty}A(T,T),\qquad
+ K_B=\lim_{T\to\infty}(A(T,T)+B_0(T,T)).
+\]
+Then as \(h\downarrow0\),
+\begin{equation*}
+\boxed{\,K_A\sim-\frac{D^4(2\pi h)^{3/2}}{2\sqrt{\det H_A}}e^{-S_*/h},\qquad
+ K_B\sim-\frac{2D^4 h\log(1/h)}{d}\sqrt{\frac{2\pi h}{H_2}}e^{-S/h}\,} . \tag{1}
+\end{equation*}
+Fixed units for action are understood inside the logarithm. Changing them contributes only a lower-order term. Both formulas follow directly from the exact Gaussian traces, which include the oscillator fluctuation factors after normalization. In particular \(S_*>S\). Indeed, writing \(w=z/2,\ v=(b-z)/2\),
+\[
+ S_A(0,0,z)-(Q(z)-\epsilon z)
+       =2\int_0^\infty K(\omega)
+                (\cosh(v\omega)-1)(\cosh(w\omega)-1)\,d\omega .
+\]
+At \(z=p\) this is positive. The four-bounce stationary point maximizes its strictly concave real phase in \(z\).
+
+\subsection*{2. Convergent decomposition on the equal-cutoff triangles}
+
+In the \(A\) integral take \(z=p_A+it\), and in the \(B_0\) integral take \(z=p+it\). These shifts are made at finite cutoffs only. The phases are entire. Estimates (4) of PROOF.md and (2) of BOTH.md, uniform for bounded real shifts, justify each contour shift by a rectangle. The subtracted slopes remain unchanged. Suppress \(D^4\) temporarily and write the exact exponential in a triangle \(y\ge r\ge0\) as \(e^{-P/h}\), and its \(y\to\infty\) factor as \(e^{-P_\infty/h}\). For \(A\), evenness in both direct times gives the multiplier 2 on the triangle after the factor \(1/2\). For \(B_0\) use the multiplier \(-2\operatorname{Re}\). These phases are
+\[
+ \begin{array}{ll}
+ P=S_A(iy,ir,p_A+it),&
+ P_\infty=Q(w+ir)+Q(w-ir)-\epsilon z,\\
+ P=S_B(iy,ir,p+it),&
+ P_\infty=Q(ir)+Q(z-ir)-\epsilon z .
+ \end{array}
+\]
+In the other triangle exchange \(y,r\), replace \(z\) by \(b-z\), \(\epsilon\) by \(-\epsilon\), and subtract the real constant \(\epsilon b\) from both transformed phases, using the original \(\epsilon\) in that constant. This follows from the exact symmetries and keeps the reference stationary action unchanged. The quantity \(\ell\) in the second case is unchanged by this substitution.
+
+After subtracting the corresponding linear term and passing to equal infinite cutoffs, the contribution from each triangle, before its multiplier, equals
+\begin{equation*}
+\int_{\mathbb R}dt\int_0^\infty dr\int_r^\infty dy
+       [e^{-P/h}-e^{-P_\infty/h}]
+     -\int_{\mathbb R}dt\int_0^\infty dr\ r e^{-P_\infty/h}.             \tag{2}
+\end{equation*}
+For \(A\), the integral of its constant factor over all \(r,t\) is the corresponding slope before the factor \(D^{-4}\), as in Section 3 of PROOF.md. For \(B_0\) use the half-line real-part identity in BOTH.md. The constant-factor tails in \(r\) decay exponentially, so the finite subtraction leaves exactly the last integral. Absolute convergence of the difference follows from the next estimates.
+
+In either triangle there are fixed \(C,c_1>0\) with
+\begin{equation*}
+\begin{split}
+ \operatorname{Re}P,\ \operatorname{Re}P_\infty &\ \ge c_1(|t|+r)-C,\\
+ |\partial_r^j(P-P_\infty)|&\ \le C e^{-c_1 y}\qquad
+          (j=0,1,2,\quad y\ge 4(1+|t|+r)).                           
+ \end{split}\tag{3}
+\end{equation*}
+The first estimate is the low-frequency estimate already used for the shifts, and for \(P_\infty\) it follows from its two factors. For the second, use the cosine kernel in (3) of PROOF.md or the cosine and sine kernels in (1) of BOTH.md, after multiplying by \(h\). The cosine kernels are even and the sine kernel is odd in frequency. Their poles at zero are removable, also after the indicated derivatives. Indeed the brackets vanish to order at least two there. The identity
+\(\ell-c=2\sinh((b-p)\omega/2)\sinh(-p\omega/2)\)
+gives a strip about the frequency axis free of other poles. Extend the Fourier integral to the full line and shift by a fixed small height \(\zeta>0\). Absolute integration on the shifted line costs at most \(C_\zeta e^{\zeta(|t|+r)}\), including derivatives, since the Gaussian absorbs all factors depending on the fixed real times. The oscillatory term supplies \(e^{-\zeta y}\), proving (3).
+
+For use below, if both real phases on a region exceed a reference \(S_0\) by a fixed positive amount, that region contributes \(O(e^{-(S_0+\eta)/h})\) to the first integral of (2), for some \(\eta>0\). For \(y\le4(1+|t|+r)\) use the sum of moduli, with only polynomial volume in \((t,r)\). For larger \(y\) use
+\[
+       |e^{-P/h}-e^{-P_\infty/h}|
+         \le h^{-1}|P-P_\infty|\,e^{-\min(\operatorname{Re}P,\operatorname{Re}P_\infty)/h}.
+\]
+In either case the first bound in (3) controls the infinite tails. The factor \(h^{-1}\) can be absorbed by decreasing \(\eta\). These arguments also prove convergence at fixed \(h\) without a gap.
+
+\subsection*{3. The four-bounce component}
+
+Put \(W=\cosh(p_A\omega/2),\ V=\cosh((b-p_A)\omega/2)\), and write \(x=\cos(t\omega/2),\ Y=\cos(y\omega),\ R=\cos(r\omega)\). The real part of \(P-S_*\) is the integral of
+\[
+             2K\,[V(1-xR)+W(1-xY)-(1-YR)] .
+\]
+Both \(V,W>1\) at positive frequencies. The bracket is bounded below by
+\((V-1)(1-xR)+(W-1)(1-xY)\), because \(1+YR\ge|Y+R|\). Its integral is positive except at \(t=y=r=0\). It has a uniform gap outside every neighborhood of the origin. In fact each integrated term is half the sum of cosine differences \(1-\cos\) at the two corresponding frequencies \(t/2\pm r\) or \(t/2\pm y\), against a strictly positive integrable weight. Each such function is positive off zero and has a positive limit at infinity.
+
+The limiting phase \(P_\infty\) has a strict gap everywhere. This follows by letting \(y\to\infty\) in the preceding bound and also holds in the other triangle. Thus only a fixed neighborhood of the origin of the full three-time space contributes to leading order. Gaussian rescaling with the positive Hessian \(H_A\) now gives the first formula of (1).
+
+\subsection*{4. Global control of the two-bounce phase}
+
+Use the second pair of phases in Section 2. For brevity write
+\[
+ Z=e^{iy\omega}+e^{-ir\omega}-e^{i(y-r)\omega},\qquad
+ D_0(s,t)=1-\cos s-\cos t+\cos(s+t).
+\]
+Then \(|Z|^2=1+2D_0(y\omega,r\omega)\). Direct substitution into \(S_B\) gives
+\begin{equation*}
+\operatorname{Re} P-S
+ =\frac12\int_0^\infty K\ell\,|1-e^{it\omega}Z|^2\,d\omega
+       -a\int_0^\infty e^{-(\omega/\sigma)^2}D_0(y\omega,r\omega)\,d\omega . \tag{4}
+\end{equation*}
+The opposite triangle has the same identity with the sign of \(t\) reversed.
+
+Set \(m(x)=\min(1,x)\) for \(x\ge0\), and \(s_1=\sigma y,\ s_2=\sigma r\). The last integral without its factor \(a\) is
+\[
+     \tfrac12\sigma\sqrt\pi
+        [1-e^{-s_1^2/4}-e^{-s_2^2/4}+e^{-(s_1+s_2)^2/4}]
+       \le C \sigma\,m(s_1)^2 m(s_2)^2 .
+\]
+This uses \(s_1,s_2\ge0\), which bounds the last exponential by the product of the preceding two. Conversely
+\[
+ |1-e^{it\omega}Z|\ge ||Z|-1|\ge |D_0(y\omega,r\omega)|/2
+\]
+since \(|Z|\le3\). For \(0<\sigma\le1\), on \(\omega=\sigma u,\ 1/2\le u\le1\) we have \(K\ell\ge c_2 a/\sigma^2\). Also
+\[
+ \int_{1/2}^1 D_0(s_1u,s_2u)^2\,du
+                \ge c_3 m(s_1)^2m(s_2)^2
+\]
+for a universal positive constant \(c_3\). To see this use
+\(D_0(v,w)=-4\sin(v/2)\sin(w/2)\cos((v+w)/2)\).
+For \(s\le1\) the sine factor \(\sin(su/2)\) is at least a fixed multiple of \(s\). For \(s\ge1\), the subset where \(|\sin(su/2)|<\eta\) has length \(O(\eta)\) uniformly in \(s\), by counting periods. The same holds for the cosine factor when \(s_1+s_2\ge1\), and otherwise the cosine is bounded away from zero. Choosing a small fixed \(\eta\) proves the estimate on the complement of these exceptional sets.
+
+Consequently, by taking \(\sigma\) sufficiently small depending only on \(b,p\), (4) gives
+\begin{equation*}
+\operatorname{Re}P-S
+        \ge \tfrac14\int_0^\infty K\ell\,|1-e^{it\omega}Z|^2\,d\omega
+                       +c_4 m(\sigma y)^2m(\sigma r)^2 .             \tag{5}
+\end{equation*}
+Here \(c_4>0\) may depend on the fixed bath. In a triangle \(y\ge r\ge0\), there is a uniform positive gap whenever \(r\ge\eta\), for each fixed \(\eta>0\). For any fixed \(\eta>0\), there is also a gap for \(|t|\ge\eta\), uniformly in \(y,r\). Indeed \(|Z-1|\le2|1-e^{-ir\omega}|\), with weighted \(L^2(K\ell)\) norm \(O(r)\), whereas the norm of \(1-e^{it\omega}\) is bounded below on \(|t|\ge\eta\), by restricting to a fixed compact positive frequency interval. Use this for small \(r\) and the preceding gap otherwise. The two-factor phase \(P_\infty\) has the same gaps, directly or by passing to the limit. In a neighborhood of \(r=t=0\) it has positive definite real quadratic part, since its factors have positive variations in \(r\) and \(t-r\).
+
+\subsection*{5. The axes away from the corner}
+
+On \(r=0\), \(P=P_\infty=Q(p+it)-\epsilon(p+it)\). For fixed small \(\eta>0\) and all \(y\ge\eta\), the phase derivatives \(\partial_r P,\partial_r P_\infty\) have modulus bounded below when \(|t|,r\le\delta\) for some \(0<\delta<\eta\). Indeed at \(t=r=0\),
+\[
+ \operatorname{Im}\partial_r P
+   =\int_0^\infty K\omega[\sinh((L-p)\omega)-\sinh(L\omega)]
+                                     [\cos(y\omega)-1]\,d\omega .
+\]
+The integral is negative on \(y>0\) and has a negative limit at infinity. For the other triangle the bracket of hyperbolic sines changes but remains of one strict sign, with \(L-p\) replaced by \(p-L\). Derivatives through order two are bounded uniformly near the axis, by the integral expressions and the low-frequency cancellations. The same assertion follows for \(P_\infty\) by its formula.
+
+In that neighborhood both phases have real part at least \(S+c_5(t^2+r^2)\) uniformly for \(y\ge\eta\). In (5) the final term bounds \(r^2\) there. The first term controls \(t^2\) in combination with this bound by the triangle inequality and \(\|Z-1\|_{L^2(K\ell)}=O(r)\). The two-factor phase has the stated positive quadratic part.
+
+We show the first integral of (2) over \(y\ge\eta\) is \(O(h^{3/2}e^{-S/h})\). By the gaps of Section 4 and (3) we may localize smoothly to \(|t|,r\le\delta\). For each \(y,t\), integrate by parts once in \(r\) in each exponential, using a common smooth cutoff \(\chi\) equal to one near zero. The upper endpoint vanishes since \(y\ge\eta>\delta\). The lower boundary difference is
+\[
+ h e^{-[Q(p+it)-\epsilon(p+it)]/h}\chi(0,t)
+       \left(\frac1{\partial_r P(0)}-\frac1{\partial_r P_\infty(0)}\right).
+\]
+The parenthesis is \(O(e^{-c_6 y})\) by (3), enlarging the constant for bounded \(y\). The interior terms are \(h\) times the difference of the exponentials multiplied by their respective \(\partial_r(\chi/\partial_r P)\) factors. The factors are bounded and their difference is \(O(e^{-c_6 y})\). Since \(P-P_\infty=0\) at \(r=0\), its size is \(O(r e^{-c_6 y})\) here. Thus the absolute interior integrand is bounded by
+\[
+         C e^{-c_6 y}(h+r)\exp[-(S+c_5(t^2+r^2))/h].
+\]
+Integration in \(r,t,y\), and in \(t,y\) for the boundary, proves the claim. The final integral of (2) is also \(O(h^{3/2}e^{-S/h})\) by its factor \(r\) and the quadratic and tail bounds for \(P_\infty\).
+
+\subsection*{6. Leading contribution of the corner}
+
+On \(0\le r\le y\le\eta\), the subtracted \(P_\infty\) exponential alone has integral \(O(\eta h e^{-S/h})\), which would exceed the target size. We now exploit its oscillatory phase. At \(r=t=0\) its derivative in \(r\) is \(i[Q'(0)-Q'(p)]\ne0\), or the corresponding nonzero expression in the exchanged triangle. Localize to small \(|t|,r\), using the gaps for the rest. Integrate first in \(y\), giving the factor \(\eta-r\). Integration by parts in \(r\) as above bounds the resulting integral by \(O_\eta(h^{3/2}e^{-S/h})\). All cutoff derivatives are bounded independently of \(h\).
+
+For \(P\) itself, take \(\eta\) sufficiently small and restrict also to \(|t|\le\eta\), paying an exponentially small error. Since the phase on either axis is the golden-rule phase exactly, Taylor expansion gives
+\begin{equation*}
+P=S+H_2 t^2/2+d\,yr
+             +O\big(|t|^3+yr(|t|+y+r)\big) .                          \tag{6}
+\end{equation*}
+The real part of \(P-S\) is bounded below by \(c_7(t^2+yr)\) there. The opposite triangle has the same quadratic terms. Replacing the exponential by that of the displayed quadratic terms costs \(O_\eta(h^{3/2}e^{-S/h})\). Indeed use the error in (6) divided by \(h\), times \(e^{-(S+c_7(t^2+yr))/h}\), decreasing \(c_7\) if needed. Integrating the \(|t|^3\) and \(yr|t|\) terms gives \(O_\eta(h^2\log(1/h)e^{-S/h})\). For the other terms use \(y+r\le2y\) and
+\[
+                 \int_0^\eta\int_0^y y\,(yr/h)e^{-c_7yr/h}\,dr\,dy
+                                    =O_\eta(h)
+\]
+by \(u=yr/h\). This proves the replacement.
+
+The Gaussian in \(t\) integrates to \(\sqrt{2\pi h/H_2}\) up to exponentially small error. The remaining integral is
+\[
+      \int_0^\eta\int_0^y e^{-d yr/h}\,dr\,dy
+       =\frac{h}{2d}\int_0^{d\eta^2/h}\frac{1-e^{-u}}u\,du
+       =\frac{h}{2d}[\log(1/h)+O_\eta(1)].
+\]
+Restoring both triangles, \(D^4\), and the multiplier \(-2\operatorname{Re}\), gives the second expression in (1) for \(B_0\). Its coefficient is nonzero. Since \(S_*>S\), adding \(A\) does not change that equivalent. This completes the two separate relative estimates for the modified problem.
+
+
+\section{Supplementary: Small-Cutoff Gaussian Spectral Density}
+\section*{PC-90914. Standard Gaussian bath under equal cutoffs}
+
+This supplement extends (1) of DIAGONAL.md to the conventional Gaussian
+\[
+                   J(\omega)=\eta\omega e^{-(\omega/\sigma)^2},
+                   \qquad \eta>0 .
+\]
+Use that note's \(b>0,\ p<0,\ \epsilon=Q'(p)\), and hold the bath and bias fixed as \(h\to0\). The result holds for all sufficiently small positive cutoffs \(\sigma\), depending on \(b,p\). Multiplying the entire density and bias by a common factor leaves this small-cutoff condition unchanged.
+
+The original joint-limit counterexample still applies. The change to equal cutoffs is essential. We prove the separate asymptotic equivalents of the modified components. The only new step is a contour deformation near a long-time axis of the second integral. At the other axis it has the opposite sign.
+
+\subsection*{1. Frequency scaling and the real-contour estimate}
+
+Retain all notation of DIAGONAL.md. Its Sections 1--3 hold with the indicated \(J\), including the first equivalent in (1). For the Fourier bound (3) there, the kernel \(K\) has a double pole at zero and no other poles in a fixed narrow strip. The same cancellations remove the double pole. The shifted Gaussian dominates the real-time factors. The remaining issue is the two-bounce integral.
+
+We may divide all actions by the fixed positive factor \(\eta\) when deriving bounds. Put
+\[
+     U=\sigma t,\qquad Y=\sigma y,\qquad R=\sigma r,\qquad
+     m(x)=\min(1,|x|).
+\]
+On either triangle take \(0\le R\le Y\) after exchanging variables if necessary. In the second triangle \(U\) may have the opposite sign, which does not affect the estimates. Write \(D_0,Z,\ell,c\) as in (4) of DIAGONAL.md. Then
+\begin{equation*}
+\operatorname{Re}P-S
+    =\frac12\int_0^\infty K\ell\,|1-e^{it\omega}Z|^2\,d\omega
+          -\sigma\int_0^\infty W_\sigma(v)D_0(Yv,Rv)\,dv,              \tag{1}
+\end{equation*}
+where \(W_\sigma(v)=K(\sigma v)(\ell(\sigma v)-c(\sigma v))\). There are positive constants \(C,w_0\) independent of \(0<\sigma\le1\) such that
+\begin{equation*}
+|W_\sigma(v)-w_0e^{-v^2}|\le C\sigma^2 v^2e^{-v^2/2}
+                        \quad(v\ge0).                               \tag{2}
+\end{equation*}
+Indeed \(K(x)=4e^{-(x/\sigma)^2}/(\pi x\sinh(Lx))\) in these units. The remaining quotient \(4(\ell(x)-c(x))/(\pi x\sinh(Lx))\) is smooth even with positive constant term. The difference from this term is bounded by \(C x^2e^{C x}\) on \(x\ge0\).
+
+Take a fixed sufficiently small \(\eta_0>0\). For \(Y\le\eta_0\), the second term of (1) is bounded below by \(c_0\sigma YR\) at all sufficiently small \(\sigma\). The Gaussian integral evaluated in DIAGONAL.md is \(-\sqrt\pi YR/4+O(\eta_0^2 YR)\) for \(0\le R\le Y\le\eta_0\), by Taylor expansion with the two axes factored out. The error from (2) is \(O(\sigma^2 YR)\) before multiplication by \(\sigma\). Here we used \(|D_0(Yv,Rv)|\le C YR v^2\). This gives the desired real-contour estimates on \(Y\le\eta_0\): the \(YR\) term bounds \(R^2\), and the square in (1) then controls \(m(U)^2\) by the triangle inequality on \(1/2\le v\le1\).
+
+For \(Y\ge\eta_0\), the first term of (1) is bounded below by
+\begin{equation*}
+\frac{c_1}{\sigma}[m(R)^2+m(U)^2].            \tag{3}
+\end{equation*}
+In fact the same trigonometric bound on \(1/2\le v\le1\) as in Section 4 of DIAGONAL.md gives \(c_2m(Y)^2m(R)^2/\sigma\). On that interval \(K(\sigma v)\ell(\sigma v)\ge c_3/\sigma^2\). Also \(\|1-e^{iUv}\|_{L^2([1/2,1])}\ge c_4 m(U)\) by Taylor expansion, positivity and the limit at infinity. The error \(\|Z-1\|\) on that interval is at most \(C m(R)\). Combining gives (3).
+
+The Gaussian part of the subtracted integral in (1) is at most \(C\sigma m(R)^2\). By (2) and \(|D_0(Yv,Rv)|\le C m(R)(1+v)\), its error is at most \(C\sigma^3m(R)\). Consequently
+\begin{equation*}
+\operatorname{Re}P-S
+                  \ge\frac{c_5}{\sigma}[m(R)^2+m(U)^2]-C\sigma^3m(R)
+                     \qquad(Y\ge\eta_0).                            \tag{4}
+\end{equation*}
+The last linear term could dominate at small \(R\). We handle it before taking \(h\to0\).
+
+\subsection*{2. Local deformation in the shorter direct time}
+
+In the first triangle the axis derivative is
+\[
+ -\operatorname{Im}\partial_r P(y,0,0)
+     =\int_0^\infty K\omega[\sinh((L-p)\omega)-\sinh(L\omega)]
+                                  (1-\cos(y\omega))\,d\omega .
+\]
+In the exchanged triangle the sign is reversed and \(L-p\) is replaced by \(p-L\) in the sinh. In both cases the modulus is at least \(c_6\sigma\) uniformly on \(Y\ge\eta_0\). Restrict to \(1/2\le\omega/\sigma\le1\), where the multiplier of \(1-\cos\) has fixed sign and modulus bounded below. The integral of \(1-\cos(Yv)\) on this band has a positive infimum for \(Y\ge\eta_0\). The same bound holds for \(P_\infty\) at \(r=t=0\) by passing to the limit. Each second derivative with respect to \(r,t\) is \(O(\sigma)\) uniformly in real \(y,r,t\) and for \(|\operatorname{Im} r|\le1\), since the differentiated kernel has two frequency factors and a bounded real shift. Therefore for sufficiently small \(\sigma\) the axis sign and at least half the lower bound persist throughout
+\[
+             0\le r\le 2\sigma,\qquad |t|\le\sigma,\qquad
+                       |\operatorname{Im} r|\le 2\sigma^3
+\]
+where the first inequality applies to the real part.
+
+Use (2) of DIAGONAL.md. For \(Y\ge\eta_0,\ |U|\le\sigma^2\) deform the \(r\) path from \(0\) to \(y\) to
+\[
+              r\longmapsto r\ \mathord{\pm}\ i\sigma^2 r\,\chi(r/\sigma).
+\]
+Here \(\chi\) is smooth, takes values in \([0,1]\), equals one on \([0,1]\) and vanishes on \([2,\infty)\). Use plus in the first triangle and minus in the exchanged one. No deformation is made for other \(y,t\). Both endpoints are unchanged for small \(\sigma\) since \(y\ge\eta_0/\sigma\). For each fixed \(y,t\), the difference of exponentials is entire in \(r\), so Cauchy's theorem applies exactly before the infinite \(y\) integration. Retain the path Jacobian \(1\pm i\sigma^2[\chi(r/\sigma)+(r/\sigma)\chi'(r/\sigma)]\). The independent last integral of (2) there stays on the real line.
+
+Along this deformation the real parts of both phases increase by at least \(c_7\sigma^3 r\chi(r/\sigma)=c_7\sigma^2 R\chi(r/\sigma)\). This follows by differentiating vertically and using the axis sign. In the region \(R\le\sigma^2,\ |U|\le\sigma^2\), the gain dominates the last term of (4). Outside this region, for \(Y\ge\eta_0\),
+\[
+               m(R)^2+m(U)^2\ge\sigma^2 m(R).
+\]
+Hence (4) already gives at least \(c_5[m(R)^2+m(U)^2]/(2\sigma)\) there. This proves the uniform estimate
+\[
+                 \operatorname{Re}P-S\ge
+                      c_8[m(R)^2+m(U)^2]/\sigma
+                   \quad(Y\ge\eta_0)
+\]
+on the chosen paths. The same estimate holds for \(P_\infty\) by the axis limit, or by its real-axis bound and the nonnegative vertical increment.
+
+\subsection*{3. Completing the asymptotics}
+
+Now hold \(\sigma\) fixed. The Fourier difference bounds and the linear real-part growth at large \(|t|+r\) in (3) of DIAGONAL.md persist after the bounded deformation. For the Fourier bound, shifted \(r\) only changes factors by exponentials of bounded real shifts in frequency. For the growth estimate the changed region has \(r,|t|\le2\sigma\). Integration over the real path parameters, including the bounded Jacobian, is absolutely convergent for the difference of exponentials. This validates the pointwise contour change in Section 2.
+
+The global gaps and near-axis quadratic estimates required in Section 5 of DIAGONAL.md now hold on the deformed paths. For \(Y\le\eta_0\) use Section 1 here, with \(yr\ge r^2\) and \(yr\ge\eta r\) when \(y\ge\eta>0\). For \(Y\ge\eta_0\) use Section 2. The nonzero axis derivative is unchanged up to multiplication by the path Jacobian. For the integration by parts take the localization radius less than \(\sigma/2\). Then at fixed \(y,t\) each deformed piece in that neighborhood is linear in \(r\), with constant Jacobian. The argument integrates by parts only in \(r\), so no derivatives across the \(y,t\) choice of contours are needed. Bounds on first and second derivatives of the phase differences are preserved. The corner \(0\le r\le y\le\eta\) is unchanged for small fixed \(\eta\). Accordingly Sections 5--6 of DIAGONAL.md give both equivalents in its equation (1), including the stated logarithmic coefficient. The distinction between this modified prescription and the original joint limit remains as in PROOF.md.
+
+
+\section{Supplementary: Bounded Non-Condon Trigonometric Coupling}
+\section*{PC-90914. Nonconstant coupling along the reaction coordinate}
+
+Both the joint-limit obstruction and the constructive equal-cutoff result persist for nonconstant coupling to the actual transfer coordinate. Use the standard Gaussian density of GAUSSIAN.md and the one-coordinate realization in MODEL.md. The action, determinants, bias and times are unchanged. Write \(X\) for the reaction coordinate and
+\[
+             X^\ddagger=-\epsilon/(2F),\qquad X_{\rm A}=-F S(0),
+\]
+where \(S(0)\) in this line denotes the Stieltjes transform of MODEL.md. In the rest of this note \(S\) denotes an action. Take a real finite trigonometric polynomial \(\Delta(X)\), for instance \(d_0+d_1\cos(\nu X)\) with \(0<|d_1|<d_0,\ \nu>0\). Assume \(\Delta(X^\ddagger)\Delta(X_{\rm A})\ne0\).
+
+\begin{itemize}
+\item Sections 3 of PROOF.md and 1 of BOTH.md still apply. The two individual components and their sum have no joint limit. The actual population dynamics have the analytic small-coupling rate of RATE.md.
+\item Under the modified equal-cutoff prescription and the small-cutoff hypothesis of GAUSSIAN.md, both equivalents (1) of DIAGONAL.md hold with \(D^4\) replaced by \(\Delta(X^\ddagger)^4/h^4\).
+\item At the level of the second- and fourth-order thermal correlations, both cutoff statements extend to \(\Delta(X)=\Delta_0 e^{-\gamma X}\) for fixed real \(\gamma\), \(\Delta_0\ne0\). We make no assertion about the exact coupled dynamics in this unbounded case. An exponential off-diagonal potential can dominate a quadratic diagonal potential at infinity.
+\end{itemize}
+
+\subsection*{1. The exact amplitude at fixed contour times}
+
+Consider two or four alternating segments of total time \(b\), with durations \(s_i\). Pin a starting hop. Let \(S\) be the corresponding constant-coupling phase after division by the reactant partition factor. At each hop \(j\) define a tangent derivative \(D_j\) by adding time to its adjacent A segment and subtracting the same time from its adjacent B segment. For two segments both derivatives agree. At a hopping coordinate put \(\mathcal D_j=2FX_j+\epsilon\). This is the diabatic potential difference.
+
+At positive real times, the normalized endpoint integral for the harmonic kernels is Gaussian. Include the displacement bias in the scalar phase, then normalize the remaining Gaussian to unit mass. Its means and covariances are
+\begin{equation*}
+\mathbb E\mathcal D_j=D_j S,\qquad
+       \operatorname{Cov}(\mathcal D_i,\mathcal D_j)=h\,V_{ij},
+       \qquad
+       V_{ij}=\begin{cases}
+         -D_iD_jS,&i\ne j,\\
+         -Q''(0),&i=j .
+       \end{cases}                                                    \tag{1}
+\end{equation*}
+For the mean, inserting \(H_{\rm A}-H_{\rm B}\) at the hop equals applying \(-hD_j\) to the trace before normalization by that trace. Two insertions at distinct hops give \(h^2D_iD_j\). This also holds when the chosen sides touch the same propagator, since the two copies of its Hamiltonian can be placed at the two ends. Subtracting the product of means gives the off-diagonal covariance. The diagonal variance is independent of the forces. In the unshifted harmonic thermal state it equals \(2F^2h\int\coth(b\omega/2)\,d\mu(\omega)/\omega=-hQ''(0)\), using the unit spectral measure of MODEL.md.
+
+Write \(\Delta(X)=\sum_\nu d_\nu e^{i\nu X}\), allowing the single complex frequency \(i\gamma\) for the exponential insertion. For \(k=2,4\) the full normalized correlation equals \(h^{-k}e^{-S/h}\) times
+\begin{equation*}
+{\cal A}_{k,h}=
+ \sum_{\nu_1,\ldots,\nu_k}
+   \left(\prod_{j=1}^k d_{\nu_j}\right)
+   \exp\left[
+        \frac{i}{2F}\sum_j\nu_j(D_j S-\epsilon)
+        -\frac h{8F^2}\sum_{i,j}\nu_i\nu_j V_{ij}
+       \right].                                                       \tag{2}
+\end{equation*}
+This identity follows at positive times by the Gaussian characteristic function. It extends to complex times by the entire right hand side. For finite modes this is also obtained from Weyl operators at real physical times by continuity at the boundary of the positive-time domain. Products of exponential position insertions have finite Gaussian moments at all the fixed orders here. Taking the normalized continuum limit is legitimate since the derivatives in (1) are absolutely convergent frequency integrals at fixed times. The formal reorganization shift is that of MODEL.md.
+
+The durations in \(S_A,S_B\) from the cited trace formulas are, respectively, in alternating A,B order
+\[
+ (v+u_0,w+u_1,v-u_0,w-u_1),\qquad
+ (b-z-u_0,u_1,u_0,z-u_1).
+\]
+Both parametrize the entire fixed-sum time hyperplane by invertible affine maps. Hence at either saddle \(D_j S=0\) for every hop. Equation (2) gives
+\begin{equation*}
+{\cal A}_{k,h}=\Delta(X^\ddagger)^k+O(h)              \tag{3}
+\end{equation*}
+there. In particular the zero lengths at the B corner present no singularity.
+
+\subsection*{2. Bounds and disconnected factors}
+
+The function \(Q'\) is uniformly bounded on each vertical strip with bounded real parts, as are its higher derivatives. To check the first derivative, its cosine amplitude is integrable. The sine amplitude has only a constant times \(1/\omega\) at the origin. Subtract that coefficient times \(e^{-\omega^2}/\omega\), whose sine transform is bounded by integrating its Gaussian derivative. The remainder is integrable uniformly on the strip. Higher derivatives follow by absolute integration. Consequently (2) and each fixed order of its derivatives are bounded uniformly for \(0<h\le1\) on every such set of time strips.
+
+For the A triangle \(y\to\infty\), the phase splits as
+\[
+               S_A=S_2(w+ir)+S_2(w-ir)+o(1),
+               \qquad S_2(u)=Q(u)-\epsilon u .
+\]
+For the B triangle the arguments are \(ir,z-ir\). The errors and every fixed number of derivatives decay as \(O(e^{-c y})\) whenever \(y\ge4(1+|t|+r)\) on the paths of GAUSSIAN.md. This follows from the frequency shift in (3) of DIAGONAL.md. Every time derivative of the difference preserves the cancellation at frequency zero and adds at most polynomial frequency growth at infinity. In the split phases the two arguments are simply the two product segment lengths. Thus for a hop adjacent to product segment \(j\) its tangent derivative reduces to minus the derivative in that segment. Cross covariances between different product segments vanish in the limit. Formula (2) factors accordingly, with the same exponential error and derivative bounds. In the exchanged triangle use the two reactant lengths and the reverse two-segment trace. Its coupling function is the same function of the physical coordinate \(X\), and by cyclicity the normalized reverse trace is \(e^{-\epsilon b/h}f(b-u)\), where
+\[
+                     f(u)= h^{-2}{\cal A}_{2,h}(u)e^{-S_2(u)/h}.
+\]
+
+All slope arguments of PROOF.md and BOTH.md now apply to this \(f\). In particular (5) of PROOF.md holds with \(D^2\) replaced by \(\Delta(X^\ddagger)^2/h^2\). At zero time \(h^2 f(0)=\Delta(X_{\rm A})^2+O(h)\), since both hops coincide in thermal equilibrium on A. Thus \(H_B'(0)=2k_2 f(0)\ne0\), and the ratio \(H'(0)/H_B'(0)\) is still exponentially small. This proves failure of all three joint limits.
+
+\subsection*{3. The equal-cutoff formulas}
+
+The contour shifts at finite cutoffs are valid by the uniform strip bounds. In the triangle differences of DIAGONAL.md multiply each exponential by its own amplitude from (2) or its disconnected limit. In (3) there, both amplitude differences and their first two derivatives satisfy the same exponential bounds at large \(y\). The estimate for the exponential difference then applies after adding the separate term \(({\cal A}-{\cal A}_\infty)e^{-P_\infty/h}\). All estimates with a strict action gap are unchanged. On the deformed contours in GAUSSIAN.md the shifts remain bounded and the amplitudes are holomorphic.
+
+In Section 5 of DIAGONAL.md replace \(\chi\) in each integration by parts by its product with the corresponding amplitude. First derivatives remain uniformly bounded. Differences of corresponding amplitudes and derivatives are \(O(e^{-c y})\) there, also at the axis. The stated bounds on the boundary and interior integrals follow unchanged. The \(P_\infty\) term at the corner is treated in the same way.
+
+For the active A saddle the usual Gaussian rescaling uses (3). At the B corner the amplitude is
+\[
+              \Delta(X^\ddagger)^4+O(h+|t|+y+r).
+\]
+The integrated error against the local bound \(e^{-c(t^2+yr)/h}\) on \(0\le r\le y\le\eta\) is \(O_\eta(h^{3/2})\). Indeed \(\int_0^\eta\int_0^y y e^{-cyr/h}dr\,dy=O_\eta(h)\), while the \(h+|t|\) terms cost \(O_\eta(h^2\log(1/h))\). The logarithmic leading coefficient is therefore multiplied by precisely \(\Delta(X^\ddagger)^4\), as claimed.
+
+\subsection*{4. Analytic population rate for bounded trigonometric coupling}
+
+For clarity we verify the extra estimates needed in RATE.md. A finite sum of position Weyl operators with real frequencies is bounded. Expand the hop on each path into this finite sum. Each selected frequency \(\nu_j\) gives a position factor at its physical hop time, in addition to the displacement from translating the diabats to the common origin. Weyl multiplication contributes single-hop phases of modulus one, independent of the absolute time. An adjoint reverses the corresponding frequency sign. The resulting vector at each positive oscillator frequency \(\omega\), in the mass-weighted spectral measure \(\mu\) of MODEL.md, has the form
+\[
+    e^{i\omega t_j}\left[
+        \sigma_j \frac{\sqrt2 F}{\sqrt h\,\omega^{3/2}}
+             + i\nu_j \sqrt{\frac{h}{2\omega}}\right] .
+\]
+Here \(\sigma_j\) has the two opposing signs within every pair, up to the common sign convention. This follows from the translation distance \(2F/\omega^2\) and the oscillator position variance. The pure translation part reproduces the measure of PROOF.md.
+
+For the real quadratic form in (8) of PROOF.md the translation sum includes \(-i\omega\widehat\xi(\omega)\). Thus, after removing constant factors, the total vector sum has the form
+\[
+        \omega^{-1/2}\left(c_1\widehat\xi(\omega)
+                          +c_2\sum_j\nu_j e^{i\omega t_j}\right).
+\]
+The thermal weight after taking this square is proportional to \(J(\omega)\coth(b\omega/2)\,d\omega\). Its even continuation has an exponentially decaying Fourier transform, by the same strip shift as in RATE.md. The additional squared term in the damping is nonnegative. Each mixed term between one hop and \(\xi\) is bounded by a constant times the \(L^1\) norm of that transform because \(|\xi|\le1\). Summing costs at most \(C l\). This keeps (9) of PROOF.md, for every subset of intervals as needed for the forest interpolation.
+
+Between two distinct intervals, the real quadratic-form interactions are now interval-interval, interval-point, or point-point integrals of the same exponentially decaying kernel. For the imaginary Weyl phases the pure translation terms are unchanged. The new translation-position terms involve the cosine transform of a constant multiple of \(J(\omega)/\omega\), since one coefficient is imaginary. The position-position terms involve the sine transform of a constant multiple of \(J(\omega)\). These transforms decay exponentially by the even Gaussian and its derivative. Thus (2) of RATE.md holds for each choice of hop frequencies. All finite-mode single-hop Weyl phases have continuum limits by the same integrability. Summing choices replaces the constant per hop by at most \(\sum|d_\nu|/h\). The chronology, forest summation, conservation and resolvent arguments then apply without change, with the two-time traces of Section 2 giving the positive rates. This proves the assertion on the physical relaxation rate.
+
+If desired one may add the same independent bound coordinate with strictly convex potential \(x^2+x^4\) on both diabats, leaving \(\Delta\) a function of \(X\). This gives smooth anharmonic potentials with a common spectator coordinate. Its normalized trace cancels exactly. It does not address genuinely coupled anharmonic dynamics in the modified equal-cutoff problem.
+
+
+\section*{References}
+\begin{enumerate}
+\item G. Trenins and J. O. Richardson, \emph{Nonadiabatic instanton rate theory beyond the golden-rule limit}, arXiv:2202.08874 (2022).
+\item OpenPhysics Commons Problem PC-90914 and Proposal Issue \#7889.
+\end{enumerate}
+
+\end{document}
